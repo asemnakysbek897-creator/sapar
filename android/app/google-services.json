@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "619152750079",
+    "project_id": "sapar-c6fda",
+    "storage_bucket": "sapar-c6fda.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:619152750079:android:2e08afb8c806cf32c163ca",
+        "android_client_info": {
+          "package_name": "kz.uib.sapar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsH9W3aIiI2_4VThmioWZiXKwr5F0H4QM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
