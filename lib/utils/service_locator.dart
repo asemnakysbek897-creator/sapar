@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../bloc/auth/auth_cubit.dart';
+import '../bloc/favorites/favorites_cubit.dart';
 import '../bloc/payment/payment_cubit.dart';
 import '../bloc/places/places_cubit.dart';
 import '../bloc/trips/trips_cubit.dart';
@@ -16,6 +17,7 @@ import '../repositories/places_repository.dart';
 import '../repositories/settings_repository.dart';
 import '../services/auth_service.dart';
 import '../services/booking_service.dart';
+import '../services/favorites_service.dart';
 import '../services/review_service.dart';
 import '../services/preferences_service.dart';
 import '../services/wiki_api.dart';
@@ -58,6 +60,10 @@ Future<void> setupDependencies() async {
   sl.registerLazySingleton<BookingRepository>(() => BookingRepository(sl()));
   sl.registerLazySingleton<ReviewService>(
       () => ReviewService(FirebaseFirestore.instance, FirebaseAuth.instance));
+  // Избранное: один Cubit на всё приложение
+  sl.registerLazySingleton<FavoritesService>(
+      () => FavoritesService(FirebaseFirestore.instance, FirebaseAuth.instance));
+  sl.registerLazySingleton<FavoritesCubit>(() => FavoritesCubit(sl()));
   sl.registerFactory<TripsCubit>(() => TripsCubit(sl()));
   sl.registerFactory<PaymentCubit>(() => PaymentCubit(sl()));
 

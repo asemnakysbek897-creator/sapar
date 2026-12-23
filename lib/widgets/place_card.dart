@@ -5,6 +5,7 @@ import '../models/place.dart';
 import '../utils/formatters.dart';
 import '../services/review_service.dart';
 import 'rating_stars.dart';
+import 'favorite_button.dart';
 import 'place_image.dart';
 
 /// Карточка места в списке: фото, название, регион и короткое описание.
@@ -43,6 +44,7 @@ class PlaceCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                Positioned(right: 8, top: 8, child: FavoriteButton(placeId: place.id)),
                 Positioned(
                   left: 12,
                   top: 12,

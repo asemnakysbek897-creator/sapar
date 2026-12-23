@@ -106,3 +106,12 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Своя иконка приложения: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/logo/sapar_icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#0B5F70"
+  adaptive_icon_foreground: "assets/logo/sapar_icon_foreground.png"

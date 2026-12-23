@@ -10,6 +10,7 @@ import '../utils/constants.dart';
 import '../utils/service_locator.dart';
 import '../widgets/appear.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/favorite_button.dart';
 import '../widgets/place_image.dart';
 import '../widgets/reviews_section.dart';
 
@@ -49,6 +50,9 @@ class PlaceDetailsScreen extends StatelessWidget {
             pinned: true,
             stretch: true,
             foregroundColor: Colors.white,
+            actions: [
+              Padding(padding: const EdgeInsets.only(right: 8), child: FavoriteButton(placeId: place.id)),
+            ],
             flexibleSpace: FlexibleSpaceBar(
               title: Text(place.name, style: const TextStyle(fontWeight: FontWeight.w800)),
               background: Stack(
