@@ -772,4 +772,19 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get aiError =>
       'Гид не ответил 😔 Проверьте интернет и попробуйте ещё раз.';
+
+  @override
+  String get phoneLabel => 'Телефон';
+
+  @override
+  String get editPhone => 'Изменить телефон';
+
+  @override
+  String get phoneUpdated => 'Телефон сохранён ✅';
+
+  @override
+  String get phoneEmpty => 'Не указан';
+
+  @override
+  String get retry => 'Повторить';
 }

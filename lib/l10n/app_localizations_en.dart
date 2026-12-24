@@ -770,4 +770,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aiError =>
       'The guide did not answer 😔 Check your internet and try again.';
+
+  @override
+  String get phoneLabel => 'Phone';
+
+  @override
+  String get editPhone => 'Change phone';
+
+  @override
+  String get phoneUpdated => 'Phone saved ✅';
+
+  @override
+  String get phoneEmpty => 'Not set';
+
+  @override
+  String get retry => 'Retry';
 }

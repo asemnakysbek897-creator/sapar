@@ -1407,6 +1407,36 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Гид не ответил 😔 Проверьте интернет и попробуйте ещё раз.'**
   String get aiError;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Телефон'**
+  String get phoneLabel;
+
+  /// No description provided for @editPhone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить телефон'**
+  String get editPhone;
+
+  /// No description provided for @phoneUpdated.
+  ///
+  /// In ru, this message translates to:
+  /// **'Телефон сохранён ✅'**
+  String get phoneUpdated;
+
+  /// No description provided for @phoneEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не указан'**
+  String get phoneEmpty;
+
+  /// No description provided for @retry.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторить'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate

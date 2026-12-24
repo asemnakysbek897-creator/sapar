@@ -752,4 +752,19 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get aiError =>
       'Гид жауап бермеді 😔 Интернетті тексеріп, қайталап көріңіз.';
+
+  @override
+  String get phoneLabel => 'Телефон';
+
+  @override
+  String get editPhone => 'Телефонды өзгерту';
+
+  @override
+  String get phoneUpdated => 'Телефон сақталды ✅';
+
+  @override
+  String get phoneEmpty => 'Көрсетілмеген';
+
+  @override
+  String get retry => 'Қайталау';
 }

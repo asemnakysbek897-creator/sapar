@@ -51,6 +51,12 @@ class AiGuideService {
       'en' => 'English',
       _ => 'Russian',
     };
+    // Название кнопки бронирования на языке приложения
+    final bookButton = switch (lang) {
+      'kk' => 'Сапарды брондау',
+      'en' => 'Book a trip',
+      _ => 'Забронировать поездку',
+    };
     final places = _places.catalog.map((p) {
       final b = Branch.nearest(p);
       return '- ${p.id} | ${trData(lang, p.name)} | ${p.region} | ${p.category.name} | '
@@ -70,7 +76,7 @@ Rules:
 - Every time you mention a catalog place, put its id in double square brackets right after the name, e.g. "Charyn Canyon [[charyn]]". For combo tours use [[combo:ID]].
 - The app has 3 branches: Almaty, Astana, Shymkent. Tours start from a branch; the price depends on the distance. Prices are demo prices of a student app.
 - Tour formats: guided excursion (only if 3 h or less from the branch), one-day tour (up to 5 h), 2-day tour (any distance), combo tours (several places in several days).
-- To book, the user opens the place and taps "Book a trip"; payment in the app is a demo.
+- To book, the user opens the place and taps "$bookButton"; payment in the app is a demo.
 - Give practical tips: best season, what to take, how long to travel. Keep answers short: up to 120 words, simple lists are welcome.
 - If the question is not about travel in Kazakhstan, answer briefly and suggest a trip idea.
 
