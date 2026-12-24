@@ -14,6 +14,7 @@ import '../widgets/favorite_button.dart';
 import '../widgets/place_image.dart';
 import '../widgets/reviews_section.dart';
 import '../utils/l10n.dart';
+import '../l10n/content_tr.dart';
 
 /// Экран одного места: большое фото (Hero), регион, категория и описание.
 class PlaceDetailsScreen extends StatelessWidget {
@@ -121,7 +122,7 @@ class PlaceDetailsScreen extends StatelessWidget {
                         child: ListTile(
                           leading: Text(t.emoji, style: const TextStyle(fontSize: 28)),
                           title: Text(tourTitle(context, t), style: const TextStyle(fontWeight: FontWeight.w700)),
-                          subtitle: Text(t.meals.join('\n')),
+                          subtitle: Text(t.meals.map((m) => tr(context, m)).join('\n')),
                           trailing: Text('${money(t.priceFor(Branch.nearest(place).hoursTo(place)))}\n${context.l10n.perPerson}',
                               textAlign: TextAlign.end, style: const TextStyle(fontWeight: FontWeight.w800)),
                         ),

@@ -640,4 +640,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tokenCopied => 'Token copied';
+
+  @override
+  String progMeetGuide(Object name) {
+    return 'Meet your guide: $name';
+  }
+
+  @override
+  String get progWalkMain => 'Walk around the main sights with the guide';
+
+  @override
+  String get progPhotoFree => 'Photo stop and free time';
+
+  @override
+  String get progTeaStories => 'Tea with baursaks and stories about the place';
+
+  @override
+  String get progEndExcursion => 'End of the tour';
+
+  @override
+  String progGatherDepart(Object from) {
+    return 'Group meets and departs $from';
+  }
+
+  @override
+  String progArrive(Object name) {
+    return 'Arrival: $name';
+  }
+
+  @override
+  String progArriveCheckin(Object name) {
+    return 'Arrival: $name, check-in';
+  }
+
+  @override
+  String get progWalkGuide => 'Walk with the guide';
+
+  @override
+  String get progLunchBesh => 'Lunch: beshbarmak or plov';
+
+  @override
+  String get progFreePhoto => 'Free time and photos';
+
+  @override
+  String get progDepartBack => 'Departure back';
+
+  @override
+  String get progDepartBackNight => 'Departure back, overnight on the road';
+
+  @override
+  String progReturnTo(Object city) {
+    return 'Return to $city';
+  }
+
+  @override
+  String progNightDepart(Object from, Object hours) {
+    return 'Departure $from, overnight on the road ($hours)';
+  }
+
+  @override
+  String get progBreakfast => 'Breakfast';
+
+  @override
+  String get progLunch => 'Lunch';
+
+  @override
+  String get progCampfire => 'Campfire dinner: shashlik and flatbread';
+
+  @override
+  String get progMorningWalk => 'Morning walk and photos';
+
+  @override
+  String get progEve => 'The evening before';
+
+  @override
+  String progDay(Object n) {
+    return 'Day $n';
+  }
+
+  @override
+  String get hoursLess => 'under an hour';
+
+  @override
+  String hoursApprox(Object h) {
+    return '≈ $h h';
+  }
 }

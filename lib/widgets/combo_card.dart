@@ -7,6 +7,7 @@ import '../utils/service_locator.dart';
 import 'place_image.dart';
 import 'pressable.dart';
 import '../utils/l10n.dart';
+import '../l10n/content_tr.dart';
 
 /// Карточка комбо-тура в горизонтальном списке.
 class ComboCard extends StatelessWidget {
@@ -52,7 +53,7 @@ class ComboCard extends StatelessWidget {
                             style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.black87)),
                       ),
                       const Spacer(),
-                      Text('${combo.emoji} ${combo.title}',
+                      Text('${combo.emoji} ${tr(context, combo.title)}',
                           style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900)),
                       Text(fromCity(context, combo.hub), style: const TextStyle(color: Colors.white70)),
                       const SizedBox(height: 4),

@@ -622,4 +622,89 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get tokenCopied => 'Токен көшірілді';
+
+  @override
+  String progMeetGuide(Object name) {
+    return 'Гидпен кездесу: $name';
+  }
+
+  @override
+  String get progWalkMain => 'Гидтің әңгімесімен басты жерлерді аралау';
+
+  @override
+  String get progPhotoFree => 'Фотоаялдама және бос уақыт';
+
+  @override
+  String get progTeaStories => 'Бауырсақпен шай және осы жер туралы әңгімелер';
+
+  @override
+  String get progEndExcursion => 'Экскурсияның соңы';
+
+  @override
+  String progGatherDepart(Object from) {
+    return 'Топтың жиналуы және жолға шығу: $from';
+  }
+
+  @override
+  String progArrive(Object name) {
+    return 'Келу: $name';
+  }
+
+  @override
+  String progArriveCheckin(Object name) {
+    return 'Келу: $name, орналасу';
+  }
+
+  @override
+  String get progWalkGuide => 'Гидпен серуен';
+
+  @override
+  String get progLunchBesh => 'Түскі ас: бешбармақ немесе палау';
+
+  @override
+  String get progFreePhoto => 'Бос уақыт және фото';
+
+  @override
+  String get progDepartBack => 'Кері қайту';
+
+  @override
+  String get progDepartBackNight => 'Кері қайту, түн жолда';
+
+  @override
+  String progReturnTo(Object city) {
+    return 'Қайту: $city';
+  }
+
+  @override
+  String progNightDepart(Object from, Object hours) {
+    return 'Жолға шығу: $from, түн жолда ($hours)';
+  }
+
+  @override
+  String get progBreakfast => 'Таңғы ас';
+
+  @override
+  String get progLunch => 'Түскі ас';
+
+  @override
+  String get progCampfire => 'От басында кешкі ас: кәуап пен нан';
+
+  @override
+  String get progMorningWalk => 'Таңғы серуен және фото';
+
+  @override
+  String get progEve => 'Алдыңғы күні';
+
+  @override
+  String progDay(Object n) {
+    return '$n-күн';
+  }
+
+  @override
+  String get hoursLess => 'бір сағаттан аз';
+
+  @override
+  String hoursApprox(Object h) {
+    return '≈ $h сағ';
+  }
 }

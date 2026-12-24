@@ -12,6 +12,7 @@ import '../widgets/appear.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/place_image.dart';
 import '../utils/l10n.dart';
+import '../l10n/content_tr.dart';
 
 /// Экран комбо-тура: маршрут по дням, места, питание и цены из 3 городов.
 class ComboScreen extends StatelessWidget {
@@ -37,7 +38,7 @@ class ComboScreen extends StatelessWidget {
             pinned: true,
             foregroundColor: Colors.white,
             flexibleSpace: FlexibleSpaceBar(
-              title: Text('${combo.emoji} ${combo.title}', style: const TextStyle(fontWeight: FontWeight.w800)),
+              title: Text('${combo.emoji} ${tr(context, combo.title)}', style: const TextStyle(fontWeight: FontWeight.w800)),
               background: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -59,7 +60,7 @@ class ComboScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
             sliver: SliverList.list(
               children: [
-                Text(combo.summary, style: theme.textTheme.titleMedium),
+                Text(tr(context, combo.summary), style: theme.textTheme.titleMedium),
                 const SizedBox(height: 6),
                 Text(context.l10n.comboSubtitle(combo.days.length, combo.placesCount, fromCity(context, combo.hub)),
                     style: TextStyle(color: scheme.outline)),
@@ -75,7 +76,7 @@ class ComboScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(combo.days[i].title,
+                            Text(tr(context, combo.days[i].title),
                                 style: theme.textTheme.titleMedium
                                     ?.copyWith(fontWeight: FontWeight.w900, color: scheme.primary)),
                             const SizedBox(height: 10),
@@ -123,7 +124,7 @@ class ComboScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
                             for (final line in combo.days[i].plan)
-                              Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(line)),
+                              Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(tr(context, line))),
                           ],
                         ),
                       ),
@@ -132,7 +133,7 @@ class ComboScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(context.l10n.mealsIncludedShort, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
-                for (final m in TourOption.combo.meals) Text(m),
+                for (final m in TourOption.combo.meals) Text(tr(context, m)),
                 const SizedBox(height: 24),
                 Text(context.l10n.pricePerPersonTitle, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),

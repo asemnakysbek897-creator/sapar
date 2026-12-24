@@ -5,6 +5,7 @@ import '../models/places_catalog.dart';
 import '../models/wiki_response.dart';
 import '../services/wiki_api.dart';
 import '../utils/result.dart';
+import '../l10n/content_tr.dart';
 
 /// Репозиторий мест: соединяет свой каталог с данными из API Википедии.
 class PlacesRepository {
@@ -79,12 +80,13 @@ class PlacesRepository {
             for (final place in result)
               if (localTitles[place.id] case final t?)
                 place.copyWith(
-                  localName: _cleanTitle(t),
+                  // Своё проверенное название, а если его нет — заголовок статьи
+                  localName: trData(lang, place.name) != place.name ? trData(lang, place.name) : _cleanTitle(t),
                   extract: (local[t]?.isNotEmpty ?? false) ? local[t] : null,
                   extractLang: (local[t]?.isNotEmpty ?? false) ? lang : 'ru',
                 )
               else
-                place,
+                place.copyWith(localName: trData(lang, place.name)),
           ];
         }
         _cache = result;

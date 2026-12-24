@@ -14,6 +14,7 @@ import '../utils/result.dart';
 import '../utils/service_locator.dart';
 import '../widgets/booking_widgets.dart';
 import '../utils/l10n.dart';
+import '../l10n/content_tr.dart';
 
 /// Бронирование комбо-тура: город, дата и места, язык, гид, люди и цена.
 class ComboBookingScreen extends StatefulWidget {
@@ -116,7 +117,7 @@ class _ComboBookingScreenState extends State<ComboBookingScreen> {
     final scheme = theme.colorScheme;
     final note = TextStyle(color: scheme.outline);
     return Scaffold(
-      appBar: AppBar(title: Text('${_combo.emoji} ${_combo.title}')),
+      appBar: AppBar(title: Text('${_combo.emoji} ${tr(context, _combo.title)}')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
@@ -169,7 +170,7 @@ class _ComboBookingScreenState extends State<ComboBookingScreen> {
                 onTap: () => setState(() => _guide = g),
                 leading: CircleAvatar(child: Text(g.emoji, style: const TextStyle(fontSize: 22))),
                 title: Text(g.name, style: const TextStyle(fontWeight: FontWeight.w800)),
-                subtitle: Text('${g.about} · ${g.languagesLabel}'),
+                subtitle: Text('${tr(context, g.about)} · ${g.languagesLabel}'),
                 trailing: g == _guide ? Icon(Icons.check_circle, color: scheme.primary) : null,
               ),
             ),

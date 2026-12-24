@@ -378,5 +378,69 @@
   "notifOn": "Включены: акции и новые туры придут сюда",
   "notifOff": "Выключены или недоступны на этом устройстве",
   "copyToken": "Скопировать токен",
-  "tokenCopied": "Токен скопирован"
+  "tokenCopied": "Токен скопирован",
+  "progMeetGuide": "Встреча с гидом: {name}",
+  "@progMeetGuide": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "progWalkMain": "Прогулка по главным точкам с рассказом гида",
+  "progPhotoFree": "Фотостоп и свободное время",
+  "progTeaStories": "Чай с баурсаками и истории о месте",
+  "progEndExcursion": "Окончание экскурсии",
+  "progGatherDepart": "Сбор группы и выезд {from}",
+  "@progGatherDepart": {
+    "placeholders": {
+      "from": {}
+    }
+  },
+  "progArrive": "Прибытие: {name}",
+  "@progArrive": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "progArriveCheckin": "Прибытие: {name}, заселение",
+  "@progArriveCheckin": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "progWalkGuide": "Прогулка с гидом",
+  "progLunchBesh": "Обед: бешбармак или плов",
+  "progFreePhoto": "Свободное время и фото",
+  "progDepartBack": "Выезд обратно",
+  "progDepartBackNight": "Выезд обратно, ночь в пути",
+  "progReturnTo": "Возвращение в {city}",
+  "@progReturnTo": {
+    "placeholders": {
+      "city": {}
+    }
+  },
+  "progNightDepart": "Выезд {from}, ночь в пути ({hours})",
+  "@progNightDepart": {
+    "placeholders": {
+      "from": {},
+      "hours": {}
+    }
+  },
+  "progBreakfast": "Завтрак",
+  "progLunch": "Обед",
+  "progCampfire": "Ужин у костра: шашлык и лепёшки",
+  "progMorningWalk": "Утренняя прогулка и фото",
+  "progEve": "Накануне",
+  "progDay": "День {n}",
+  "@progDay": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "hoursLess": "меньше часа",
+  "hoursApprox": "≈ {h} ч",
+  "@hoursApprox": {
+    "placeholders": {
+      "h": {}
+    }
+  }
 }

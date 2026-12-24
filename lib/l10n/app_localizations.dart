@@ -1185,6 +1185,144 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Токен скопирован'**
   String get tokenCopied;
+
+  /// No description provided for @progMeetGuide.
+  ///
+  /// In ru, this message translates to:
+  /// **'Встреча с гидом: {name}'**
+  String progMeetGuide(Object name);
+
+  /// No description provided for @progWalkMain.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прогулка по главным точкам с рассказом гида'**
+  String get progWalkMain;
+
+  /// No description provided for @progPhotoFree.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фотостоп и свободное время'**
+  String get progPhotoFree;
+
+  /// No description provided for @progTeaStories.
+  ///
+  /// In ru, this message translates to:
+  /// **'Чай с баурсаками и истории о месте'**
+  String get progTeaStories;
+
+  /// No description provided for @progEndExcursion.
+  ///
+  /// In ru, this message translates to:
+  /// **'Окончание экскурсии'**
+  String get progEndExcursion;
+
+  /// No description provided for @progGatherDepart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сбор группы и выезд {from}'**
+  String progGatherDepart(Object from);
+
+  /// No description provided for @progArrive.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прибытие: {name}'**
+  String progArrive(Object name);
+
+  /// No description provided for @progArriveCheckin.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прибытие: {name}, заселение'**
+  String progArriveCheckin(Object name);
+
+  /// No description provided for @progWalkGuide.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прогулка с гидом'**
+  String get progWalkGuide;
+
+  /// No description provided for @progLunchBesh.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обед: бешбармак или плов'**
+  String get progLunchBesh;
+
+  /// No description provided for @progFreePhoto.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свободное время и фото'**
+  String get progFreePhoto;
+
+  /// No description provided for @progDepartBack.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выезд обратно'**
+  String get progDepartBack;
+
+  /// No description provided for @progDepartBackNight.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выезд обратно, ночь в пути'**
+  String get progDepartBackNight;
+
+  /// No description provided for @progReturnTo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Возвращение в {city}'**
+  String progReturnTo(Object city);
+
+  /// No description provided for @progNightDepart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выезд {from}, ночь в пути ({hours})'**
+  String progNightDepart(Object from, Object hours);
+
+  /// No description provided for @progBreakfast.
+  ///
+  /// In ru, this message translates to:
+  /// **'Завтрак'**
+  String get progBreakfast;
+
+  /// No description provided for @progLunch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обед'**
+  String get progLunch;
+
+  /// No description provided for @progCampfire.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ужин у костра: шашлык и лепёшки'**
+  String get progCampfire;
+
+  /// No description provided for @progMorningWalk.
+  ///
+  /// In ru, this message translates to:
+  /// **'Утренняя прогулка и фото'**
+  String get progMorningWalk;
+
+  /// No description provided for @progEve.
+  ///
+  /// In ru, this message translates to:
+  /// **'Накануне'**
+  String get progEve;
+
+  /// No description provided for @progDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'День {n}'**
+  String progDay(Object n);
+
+  /// No description provided for @hoursLess.
+  ///
+  /// In ru, this message translates to:
+  /// **'меньше часа'**
+  String get hoursLess;
+
+  /// No description provided for @hoursApprox.
+  ///
+  /// In ru, this message translates to:
+  /// **'≈ {h} ч'**
+  String hoursApprox(Object h);
 }
 
 class _AppLocalizationsDelegate

@@ -17,6 +17,7 @@ import '../widgets/place_image.dart';
 import '../widgets/booking_widgets.dart';
 import '../widgets/program_timeline.dart';
 import '../utils/l10n.dart';
+import '../l10n/content_tr.dart';
 
 /// Бронирование: филиал, формат, дата и места, время выезда, язык и гид,
 /// питание, программа тура, количество людей и итоговая цена.
@@ -194,7 +195,7 @@ class _BookingScreenState extends State<BookingScreen> {
           ),
           const SizedBox(height: 8),
           Text(context.l10n.meetingPoint('${cityName(context, _branch)}, ${_branch.meetingPoint}'), style: note),
-          Text(context.l10n.onTheWay(TourProgram.hoursLabel(_hours)), style: note),
+          Text(context.l10n.onTheWay(TourProgram.hoursLabel(context.l10n, _hours)), style: note),
 
           // 2. Формат
           _title(context.l10n.tourFormat),
@@ -272,7 +273,7 @@ class _BookingScreenState extends State<BookingScreen> {
                     onTap: () => setState(() => _guide = g),
                     leading: CircleAvatar(radius: 22, child: Text(g.emoji, style: const TextStyle(fontSize: 24))),
                     title: Text(g.name, style: const TextStyle(fontWeight: FontWeight.w800)),
-                    subtitle: Text('${g.about}\n${context.l10n.guideExperience(g.years, g.languagesLabel)}'),
+                    subtitle: Text('${tr(context, g.about)}\n${context.l10n.guideExperience(g.years, g.languagesLabel)}'),
                     isThreeLine: true,
                     trailing: g == _guide ? Icon(Icons.check_circle, color: scheme.primary) : null,
                   ),
@@ -283,11 +284,13 @@ class _BookingScreenState extends State<BookingScreen> {
           // 6. Питание
           _title(context.l10n.mealsIncluded),
           for (final meal in _tour.meals)
-            Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(meal)),
+            Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(tr(context, meal))),
 
           // 7. Программа
           _title(context.l10n.whatAwaits),
-          ProgramTimeline(steps: TourProgram.build(widget.place, _tour, _time, _branch)),
+          ProgramTimeline(
+              steps: TourProgram.build(context.l10n, widget.place, _tour, _time, _branch,
+                  fromCity(context, _branch), cityName(context, _branch))),
           Text(context.l10n.timeApprox,
               style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline)),
 
