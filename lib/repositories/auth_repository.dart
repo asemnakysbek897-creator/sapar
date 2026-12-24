@@ -20,6 +20,11 @@ class AuthRepository {
   Future<Result<AppUser>> signUp(String name, String email, String password) =>
       _run(() => _service.signUp(name.trim(), email.trim(), password));
 
+  Future<Result<bool>> updateName(String name) => _run(() async {
+        await _service.updateName(name.trim());
+        return true;
+      });
+
   Future<Result<bool>> resetPassword(String email) => _run(() async {
         await _service.resetPassword(email.trim());
         return true;

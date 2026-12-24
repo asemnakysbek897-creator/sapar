@@ -707,4 +707,49 @@ class AppLocalizationsKk extends AppLocalizations {
   String hoursApprox(Object h) {
     return '≈ $h сағ';
   }
+
+  @override
+  String get editName => 'Атын өзгерту';
+
+  @override
+  String get nameUpdated => 'Аты сақталды ✅';
+
+  @override
+  String get aiTitle => 'AI-гид';
+
+  @override
+  String get aiButton => 'AI-гидтен сұрау';
+
+  @override
+  String get aiClear => 'Жаңа әңгіме';
+
+  @override
+  String get aiHint => 'Сапар туралы сұраңыз…';
+
+  @override
+  String get aiWelcome => 'Сәлем! Мен — Сапар AI-гиді';
+
+  @override
+  String get aiWelcomeText =>
+      'Қайда бару керек, қай кезде жақсы және не алу керек — айтып беремін';
+
+  @override
+  String get aiIdea1 => 'Алматыдан демалыс күндері қайда баруға болады?';
+
+  @override
+  String get aiIdea2 => 'Астанада бір күнде не көруге болады?';
+
+  @override
+  String get aiIdea3 => 'Шымкент пен Түркістанның тарихи жерлерін ұсын';
+
+  @override
+  String get aiIdea4 => 'Шарын шатқалына не алу керек?';
+
+  @override
+  String get aiDisclaimer =>
+      'Жауаптарды ЖИ (Gemini) жасайды, қате болуы мүмкін. Бағалар оқу мақсатында.';
+
+  @override
+  String get aiError =>
+      'Гид жауап бермеді 😔 Интернетті тексеріп, қайталап көріңіз.';
 }

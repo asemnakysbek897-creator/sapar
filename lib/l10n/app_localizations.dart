@@ -1323,6 +1323,90 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'≈ {h} ч'**
   String hoursApprox(Object h);
+
+  /// No description provided for @editName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить имя'**
+  String get editName;
+
+  /// No description provided for @nameUpdated.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя сохранено ✅'**
+  String get nameUpdated;
+
+  /// No description provided for @aiTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'AI-гид'**
+  String get aiTitle;
+
+  /// No description provided for @aiButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Спросить AI-гида'**
+  String get aiButton;
+
+  /// No description provided for @aiClear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый разговор'**
+  String get aiClear;
+
+  /// No description provided for @aiHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Спросите про поездку…'**
+  String get aiHint;
+
+  /// No description provided for @aiWelcome.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сәлем! Я AI-гид Сапар'**
+  String get aiWelcome;
+
+  /// No description provided for @aiWelcomeText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подскажу, куда поехать, когда лучше и что взять с собой'**
+  String get aiWelcomeText;
+
+  /// No description provided for @aiIdea1.
+  ///
+  /// In ru, this message translates to:
+  /// **'Куда съездить на выходные из Алматы?'**
+  String get aiIdea1;
+
+  /// No description provided for @aiIdea2.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что посмотреть в Астане за один день?'**
+  String get aiIdea2;
+
+  /// No description provided for @aiIdea3.
+  ///
+  /// In ru, this message translates to:
+  /// **'Посоветуй исторические места Шымкента и Туркестана'**
+  String get aiIdea3;
+
+  /// No description provided for @aiIdea4.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что взять с собой в Чарынский каньон?'**
+  String get aiIdea4;
+
+  /// No description provided for @aiDisclaimer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ответы генерирует ИИ (Gemini) и могут быть неточными. Цены в приложении учебные.'**
+  String get aiDisclaimer;
+
+  /// No description provided for @aiError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Гид не ответил 😔 Проверьте интернет и попробуйте ещё раз.'**
+  String get aiError;
 }
 
 class _AppLocalizationsDelegate

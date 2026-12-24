@@ -21,6 +21,7 @@ import '../screens/profile_screen.dart';
 import '../screens/register_screen.dart';
 import '../screens/splash_screen.dart';
 import '../screens/trips_screen.dart';
+import '../screens/ai_guide_screen.dart';
 import 'constants.dart';
 import 'router_refresh.dart';
 import 'service_locator.dart';
@@ -70,6 +71,8 @@ GoRouter createRouter(AuthCubit auth) {
               path: AppRoutes.places,
               builder: (context, state) => const PlacesScreen(),
               routes: [
+                // AI-гид
+                GoRoute(path: 'ai', builder: (context, state) => const AiGuideScreen()),
                 // Комбо-тур, его бронирование и оплата
                 GoRoute(
                   path: 'combo/:id',

@@ -47,6 +47,8 @@ dependencies:
   firebase_auth: any
   cloud_firestore: any
   firebase_messaging: any
+  firebase_app_check: any # защита AI-запросов
+  firebase_ai: any # AI-гид: Gemini через Firebase AI Logic
   flutter_localizations:
     sdk: flutter
 

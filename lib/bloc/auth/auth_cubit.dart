@@ -50,6 +50,17 @@ class AuthCubit extends Cubit<AuthState> {
     });
   }
 
+  /// Редактирование профиля: новое имя пользователя.
+  /// [okText] — сообщение об успехе на языке приложения.
+  Future<void> updateName(String name, String okText) async {
+    emit(state.copyWith(isLoading: true));
+    final result = await _repository.updateName(name);
+    emit(switch (result) {
+      Ok() => state.copyWith(isLoading: false, info: okText),
+      Err(:final failure) => state.copyWith(isLoading: false, error: failure.message),
+    });
+  }
+
   Future<void> signOut() => _repository.signOut();
 
   @override

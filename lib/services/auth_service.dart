@@ -26,6 +26,15 @@ class AuthService {
     return _toAppUser(_auth.currentUser)!;
   }
 
+  /// Новое имя в профиле Firebase. После reload поток userChanges
+  /// присылает обновлённого пользователя — экран обновится сам.
+  Future<void> updateName(String name) async {
+    final user = _auth.currentUser;
+    if (user == null) throw StateError('Нужно войти в аккаунт');
+    await user.updateDisplayName(name);
+    await user.reload();
+  }
+
   Future<void> resetPassword(String email) => _auth.sendPasswordResetEmail(email: email);
 
   Future<void> signOut() => _auth.signOut();

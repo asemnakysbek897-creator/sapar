@@ -9,6 +9,7 @@ import '../bloc/settings/settings_state.dart';
 import '../services/push_service.dart';
 import '../utils/l10n.dart';
 import '../utils/service_locator.dart';
+import '../utils/validators.dart';
 
 /// Вкладка «Профиль»: данные пользователя, тема и выход.
 /// Язык приложения (kk/ru/en) тоже выбирается здесь.
@@ -31,13 +32,52 @@ class ProfileScreen extends StatelessWidget {
     }
   }
 
+  /// Диалог «Изменить имя»: поле с проверкой и кнопка «Сохранить».
+  Future<void> _editName(BuildContext context, String current) async {
+    final controller = TextEditingController(text: current);
+    final formKey = GlobalKey<FormState>();
+    final newName = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(context.l10n.editName),
+        content: Form(
+          key: formKey,
+          child: TextFormField(
+            controller: controller,
+            autofocus: true,
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(labelText: context.l10n.nameLabel, prefixIcon: const Icon(Icons.person_outline)),
+            validator: Validators.name,
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(context.l10n.cancel)),
+          FilledButton(
+            onPressed: () {
+              if (formKey.currentState!.validate()) Navigator.pop(dialogContext, controller.text.trim());
+            },
+            child: Text(context.l10n.save),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (newName != null && newName != current && context.mounted) {
+      await context.read<AuthCubit>().updateName(newName, context.l10n.nameUpdated);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = context.select((AuthCubit c) => c.state.user);
     final scheme = Theme.of(context).colorScheme;
     final name = (user?.name.isNotEmpty ?? false) ? user!.name : context.l10n.traveler;
 
-    return Scaffold(
+    return BlocListener<AuthCubit, AuthState>(
+      listenWhen: (a, b) => b.info != null || b.error != null,
+      listener: (context, state) => ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(state.info ?? state.error!))),
+      child: Scaffold(
       appBar: AppBar(title: Text(context.l10n.tabProfile)),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -64,6 +104,11 @@ class ProfileScreen extends StatelessWidget {
                         Text(user?.email ?? '', style: Theme.of(context).textTheme.bodyMedium),
                       ],
                     ),
+                  ),
+                  IconButton(
+                    tooltip: context.l10n.editName,
+                    icon: const Icon(Icons.edit_rounded),
+                    onPressed: () => _editName(context, user?.name ?? ''),
                   ),
                 ],
               ),
@@ -139,6 +184,7 @@ class ProfileScreen extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }

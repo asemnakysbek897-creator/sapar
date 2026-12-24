@@ -727,4 +727,49 @@ class AppLocalizationsRu extends AppLocalizations {
   String hoursApprox(Object h) {
     return '≈ $h ч';
   }
+
+  @override
+  String get editName => 'Изменить имя';
+
+  @override
+  String get nameUpdated => 'Имя сохранено ✅';
+
+  @override
+  String get aiTitle => 'AI-гид';
+
+  @override
+  String get aiButton => 'Спросить AI-гида';
+
+  @override
+  String get aiClear => 'Новый разговор';
+
+  @override
+  String get aiHint => 'Спросите про поездку…';
+
+  @override
+  String get aiWelcome => 'Сәлем! Я AI-гид Сапар';
+
+  @override
+  String get aiWelcomeText =>
+      'Подскажу, куда поехать, когда лучше и что взять с собой';
+
+  @override
+  String get aiIdea1 => 'Куда съездить на выходные из Алматы?';
+
+  @override
+  String get aiIdea2 => 'Что посмотреть в Астане за один день?';
+
+  @override
+  String get aiIdea3 => 'Посоветуй исторические места Шымкента и Туркестана';
+
+  @override
+  String get aiIdea4 => 'Что взять с собой в Чарынский каньон?';
+
+  @override
+  String get aiDisclaimer =>
+      'Ответы генерирует ИИ (Gemini) и могут быть неточными. Цены в приложении учебные.';
+
+  @override
+  String get aiError =>
+      'Гид не ответил 😔 Проверьте интернет и попробуйте ещё раз.';
 }

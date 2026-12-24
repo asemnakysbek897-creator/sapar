@@ -42,6 +42,13 @@ class _PlacesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Кнопка AI-гида поверх списка мест
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'ai',
+        onPressed: () => context.push('${AppRoutes.places}/ai'),
+        icon: const Text('🧭', style: TextStyle(fontSize: 20)),
+        label: Text(context.l10n.aiButton),
+      ),
       // BlocConsumer = BlocBuilder (рисует список) + BlocListener (SnackBar при ошибке)
       body: BlocConsumer<PlacesCubit, PlacesState>(
         listenWhen: (prev, next) => next.error != null && prev.error != next.error,

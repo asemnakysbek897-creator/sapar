@@ -6,6 +6,7 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../bloc/ai/ai_chat_cubit.dart';
 import '../bloc/auth/auth_cubit.dart';
 import '../bloc/favorites/favorites_cubit.dart';
 import '../bloc/payment/payment_cubit.dart';
@@ -16,6 +17,7 @@ import '../repositories/auth_repository.dart';
 import '../repositories/booking_repository.dart';
 import '../repositories/places_repository.dart';
 import '../repositories/settings_repository.dart';
+import '../services/ai_guide_service.dart';
 import '../services/auth_service.dart';
 import '../services/booking_service.dart';
 import '../services/favorites_service.dart';
@@ -68,6 +70,10 @@ Future<void> setupDependencies() async {
   sl.registerLazySingleton<FavoritesCubit>(() => FavoritesCubit(sl()));
   sl.registerFactory<TripsCubit>(() => TripsCubit(sl()));
   sl.registerFactory<PaymentCubit>(() => PaymentCubit(sl()));
+
+  // AI-гид (Gemini через Firebase AI Logic)
+  sl.registerLazySingleton<AiGuideService>(() => AiGuideService(sl()));
+  sl.registerFactory<AiChatCubit>(() => AiChatCubit(sl()));
 
   // Push-уведомления (Firebase Cloud Messaging)
   sl.registerLazySingleton<PushService>(
