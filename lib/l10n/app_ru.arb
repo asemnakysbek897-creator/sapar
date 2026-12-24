@@ -195,5 +195,182 @@
       }
     }
   },
-  "password": "Пароль"
+  "password": "Пароль",
+  "tripDate": "Дата поездки",
+  "chooseDate": "Выберите дату поездки",
+  "noSeatsChooseOther": "На эту дату мест нет, выберите другую",
+  "chooseGuide": "Выберите гида",
+  "booking": "Бронирование",
+  "whereFrom": "Откуда едем",
+  "meetingPoint": "📍 Сбор: {place}",
+  "@meetingPoint": {
+    "placeholders": {
+      "place": {}
+    }
+  },
+  "onTheWay": "🚌 В пути до места: {time}",
+  "@onTheWay": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "tourFormat": "Формат поездки",
+  "tooFar": "Далеко {from}, выберите тур на 2 дня",
+  "@tooFar": {
+    "placeholders": {
+      "from": {}
+    }
+  },
+  "dateAndSeats": "Дата и свободные места",
+  "otherDate": "Другая дата в календаре",
+  "selectedDate": "Выбрано: {date}",
+  "@selectedDate": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "departureTime": "Время выезда",
+  "excursionLanguage": "Язык экскурсии",
+  "guide": "Гид",
+  "noGuideLang": "В филиале {city} нет гида на этом языке",
+  "@noGuideLang": {
+    "placeholders": {
+      "city": {}
+    }
+  },
+  "guideExperience": "Опыт {years} лет · {langs}",
+  "@guideExperience": {
+    "placeholders": {
+      "years": {},
+      "langs": {}
+    }
+  },
+  "guidesFictional": "Имена гидов вымышленные: приложение учебное.",
+  "mealsIncluded": "Питание · включено в цену",
+  "whatAwaits": "Что вас ждёт",
+  "timeApprox": "Время примерное, зависит от дороги и погоды.",
+  "howMany": "Сколько человек",
+  "pricePerPersonShort": "{price} / чел.",
+  "@pricePerPersonShort": {
+    "placeholders": {
+      "price": {}
+    }
+  },
+  "quantity": "Количество",
+  "includedItems": "Питание, гид, транспорт",
+  "included": "включено",
+  "total": "Итого",
+  "pricesDemo": "Цены условные, приложение учебное.",
+  "goToPayment": "Перейти к оплате · {sum}",
+  "@goToPayment": {
+    "placeholders": {
+      "sum": {}
+    }
+  },
+  "bookingLost": "Бронь потерялась",
+  "bookingLostText": "Вернитесь и выберите поездку снова",
+  "paymentFailed": "Оплата не прошла",
+  "payment": "Оплата",
+  "demoPaymentNote": "Демо-оплата: деньги не списываются, номер карты никуда не отправляется. Тестовая карта: 4242 4242 4242 4242, любой будущий срок и любой CVV.",
+  "cardNumber": "Номер карты",
+  "cardHolder": "Имя на карте",
+  "expiryHint": "ММ/ГГ",
+  "bankChecking": "Банк проверяет оплату…",
+  "payAmount": "Оплатить {sum}",
+  "@payAmount": {
+    "placeholders": {
+      "sum": {}
+    }
+  },
+  "cardHolderPlaceholder": "ИМЯ ФАМИЛИЯ",
+  "paymentConfirmed": "Оплата подтверждена!",
+  "savedToTrips": "Бронь сохранена в «Мои поездки»",
+  "bookingCode": "Код брони",
+  "paidWithCard": "{sum} · карта •••• {last4}",
+  "@paidWithCard": {
+    "placeholders": {
+      "sum": {},
+      "last4": {}
+    }
+  },
+  "guideName": "Гид: {name}",
+  "@guideName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "toPlaces": "К местам",
+  "tourNotFound": "Тур не найден",
+  "comboSubtitle": "{days} дня · {places} мест · старт {from}",
+  "@comboSubtitle": {
+    "placeholders": {
+      "days": {},
+      "places": {},
+      "from": {}
+    }
+  },
+  "mealsIncludedShort": "Питание · включено",
+  "pricePerPersonTitle": "Цена за человека",
+  "ifInCity": "Если вы в городе {city}",
+  "@ifInCity": {
+    "placeholders": {
+      "city": {}
+    }
+  },
+  "noTravelToStart": "Без дороги до старта",
+  "plusTrain": "+ поезд туда и обратно",
+  "comboIncludedNote": "Гостиницы, автобус, гид и питание включены. Цены условные, приложение учебное.",
+  "bookFrom": "Забронировать · от {price}",
+  "@bookFrom": {
+    "placeholders": {
+      "price": {}
+    }
+  },
+  "chooseStartDate": "Выберите дату начала тура",
+  "noSeats": "На эту дату мест нет",
+  "comboInfo": "{days} дня · {places} мест · гостиницы и питание включены",
+  "@comboInfo": {
+    "placeholders": {
+      "days": {},
+      "places": {}
+    }
+  },
+  "whereAreYouFrom": "Откуда вы",
+  "trainIncluded": "🚆 Поезд {from} в {city} и обратно включён (+{price}). Встретим на вокзале.",
+  "@trainIncluded": {
+    "placeholders": {
+      "from": {},
+      "city": {},
+      "price": {}
+    }
+  },
+  "tourDates": "Тур: {start} — {end}",
+  "@tourDates": {
+    "placeholders": {
+      "start": {},
+      "end": {}
+    }
+  },
+  "startDateAndSeats": "Дата начала и свободные места",
+  "totalFor": "Итого за {people}",
+  "@totalFor": {
+    "placeholders": {
+      "people": {}
+    }
+  },
+  "noSeatsLeft": "Мест нет 😔",
+  "seatsFree": "Свободно {left} из {total} мест в группе",
+  "@seatsFree": {
+    "placeholders": {
+      "left": {},
+      "total": {}
+    }
+  },
+  "seatsShort": "{n} мест",
+  "@seatsShort": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "none": "нет"
 }

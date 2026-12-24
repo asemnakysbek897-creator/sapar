@@ -11,6 +11,7 @@ import '../utils/service_locator.dart';
 import '../widgets/appear.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/place_image.dart';
+import '../utils/l10n.dart';
 
 /// Экран комбо-тура: маршрут по дням, места, питание и цены из 3 городов.
 class ComboScreen extends StatelessWidget {
@@ -22,7 +23,7 @@ class ComboScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final combo = Combo.byId(comboId);
     if (combo == null) {
-      return Scaffold(appBar: AppBar(), body: const EmptyState(icon: Icons.map, title: 'Тур не найден', message: ''));
+      return Scaffold(appBar: AppBar(), body: EmptyState(icon: Icons.map, title: context.l10n.tourNotFound, message: ''));
     }
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -60,7 +61,7 @@ class ComboScreen extends StatelessWidget {
               children: [
                 Text(combo.summary, style: theme.textTheme.titleMedium),
                 const SizedBox(height: 6),
-                Text('${combo.days.length} дня · ${combo.placesCount} мест · старт ${combo.hub.fromCity}',
+                Text(context.l10n.comboSubtitle(combo.days.length, combo.placesCount, fromCity(context, combo.hub)),
                     style: TextStyle(color: scheme.outline)),
                 const SizedBox(height: 20),
                 for (var i = 0; i < combo.days.length; i++)
@@ -129,21 +130,21 @@ class ComboScreen extends StatelessWidget {
                     ),
                   ),
                 const SizedBox(height: 8),
-                Text('Питание · включено', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                Text(context.l10n.mealsIncludedShort, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
                 for (final m in TourOption.combo.meals) Text(m),
                 const SizedBox(height: 24),
-                Text('Цена за человека', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                Text(context.l10n.pricePerPersonTitle, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
                 for (final b in Branch.values)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(b == combo.hub ? Icons.home_rounded : Icons.train_rounded),
-                    title: Text(b == combo.hub ? 'Если вы в городе ${b.city}' : 'Из ${b.fromCity}'),
-                    subtitle: Text(b == combo.hub ? 'Без дороги до старта' : '+ поезд туда и обратно'),
+                    title: Text(b == combo.hub ? context.l10n.ifInCity(cityName(context, b)) : capitalize(fromCity(context, b))),
+                    subtitle: Text(b == combo.hub ? context.l10n.noTravelToStart : context.l10n.plusTrain),
                     trailing: Text(money(combo.priceFrom(b)), style: const TextStyle(fontWeight: FontWeight.w900)),
                   ),
-                Text('Гостиницы, автобус, гид и питание включены. Цены условные, приложение учебное.',
+                Text(context.l10n.comboIncludedNote,
                     style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline)),
               ],
             ),
@@ -156,7 +157,7 @@ class ComboScreen extends StatelessWidget {
           child: FilledButton.icon(
             onPressed: () => context.push('${AppRoutes.places}/combo/${combo.id}/book'),
             icon: const Icon(Icons.event_available),
-            label: Text('Забронировать · от ${money(combo.basePrice)}'),
+            label: Text(context.l10n.bookFrom(money(combo.basePrice))),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
           ),
         ),

@@ -16,6 +16,7 @@ import '../utils/service_locator.dart';
 import '../widgets/place_image.dart';
 import '../widgets/booking_widgets.dart';
 import '../widgets/program_timeline.dart';
+import '../utils/l10n.dart';
 
 /// Бронирование: филиал, формат, дата и места, время выезда, язык и гид,
 /// питание, программа тура, количество людей и итоговая цена.
@@ -120,16 +121,16 @@ class _BookingScreenState extends State<BookingScreen> {
       initialDate: _date ?? tomorrow,
       firstDate: tomorrow,
       lastDate: DateTime.now().add(const Duration(days: 365)),
-      helpText: 'Дата поездки',
+      helpText: context.l10n.tripDate,
     );
     if (picked != null) _selectDay(picked);
   }
 
   void _goToPayment() {
     String? problem;
-    if (_date == null) problem = 'Выберите дату поездки';
-    if (_seatsLeft == 0) problem = 'На эту дату мест нет, выберите другую';
-    if (_guide == null) problem = 'Выберите гида';
+    if (_date == null) problem = context.l10n.chooseDate;
+    if (_seatsLeft == 0) problem = context.l10n.noSeatsChooseOther;
+    if (_guide == null) problem = context.l10n.chooseGuide;
     if (problem != null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(problem)));
       return;
@@ -161,7 +162,7 @@ class _BookingScreenState extends State<BookingScreen> {
     final scheme = theme.colorScheme;
     final note = TextStyle(color: scheme.outline);
     return Scaffold(
-      appBar: AppBar(title: const Text('Бронирование')),
+      appBar: AppBar(title: Text(context.l10n.booking)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
@@ -183,7 +184,7 @@ class _BookingScreenState extends State<BookingScreen> {
           ),
 
           // 1. Филиал
-          _title('Откуда едем'),
+          _title(context.l10n.whereFrom),
           SegmentedButton<Branch>(
             segments: [
               for (final b in Branch.values) ButtonSegment(value: b, label: Text(b.city)),
@@ -192,11 +193,11 @@ class _BookingScreenState extends State<BookingScreen> {
             onSelectionChanged: (s) => _selectBranch(s.first),
           ),
           const SizedBox(height: 8),
-          Text('📍 Сбор: ${_branch.city}, ${_branch.meetingPoint}', style: note),
-          Text('🚌 В пути до места: ${TourProgram.hoursLabel(_hours)}', style: note),
+          Text(context.l10n.meetingPoint('${cityName(context, _branch)}, ${_branch.meetingPoint}'), style: note),
+          Text(context.l10n.onTheWay(TourProgram.hoursLabel(_hours)), style: note),
 
           // 2. Формат
-          _title('Формат поездки'),
+          _title(context.l10n.tourFormat),
           for (final option in TourOption.single)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -204,7 +205,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 option: option,
                 price: option.priceFor(_hours),
                 selected: option == _tour,
-                note: option.fits(_hours) ? null : 'Далеко ${_branch.fromCity}, выберите тур на 2 дня',
+                note: option.fits(_hours) ? null : context.l10n.tooFar(fromCity(context, _branch)),
                 onTap: option.fits(_hours)
                     ? () => setState(() {
                           _tour = option;
@@ -215,13 +216,13 @@ class _BookingScreenState extends State<BookingScreen> {
             ),
 
           // 3. Дата
-          _title('Дата и свободные места'),
+          _title(context.l10n.dateAndSeats),
           DayStrip(days: _days, seats: _seatsByDay, selected: _date, onSelect: _selectDay),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             onPressed: _pickDate,
             icon: const Icon(Icons.calendar_month),
-            label: Text(_date == null ? 'Другая дата в календаре' : 'Выбрано: ${niceDate(_date!)}'),
+            label: Text(_date == null ? context.l10n.otherDate : context.l10n.selectedDate(localDate(context, _date!))),
             style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
           ),
           if (_date != null) ...[
@@ -230,7 +231,7 @@ class _BookingScreenState extends State<BookingScreen> {
           ],
 
           // 4. Время
-          _title('Время выезда'),
+          _title(context.l10n.departureTime),
           Wrap(
             spacing: 10,
             children: [
@@ -245,7 +246,7 @@ class _BookingScreenState extends State<BookingScreen> {
           ),
 
           // 5. Язык и гид
-          _title('Язык экскурсии'),
+          _title(context.l10n.excursionLanguage),
           SegmentedButton<TourLanguage>(
             segments: [
               for (final l in TourLanguage.values) ButtonSegment(value: l, label: Text('${l.flag} ${l.label}')),
@@ -253,9 +254,9 @@ class _BookingScreenState extends State<BookingScreen> {
             selected: {_language},
             onSelectionChanged: (s) => _selectLanguage(s.first),
           ),
-          _title('Гид'),
+          _title(context.l10n.guide),
           if (_guides.isEmpty)
-            Text('В филиале ${_branch.city} нет гида на этом языке', style: TextStyle(color: scheme.error))
+            Text(context.l10n.noGuideLang(cityName(context, _branch)), style: TextStyle(color: scheme.error))
           else
             for (final g in _guides)
               Padding(
@@ -271,27 +272,27 @@ class _BookingScreenState extends State<BookingScreen> {
                     onTap: () => setState(() => _guide = g),
                     leading: CircleAvatar(radius: 22, child: Text(g.emoji, style: const TextStyle(fontSize: 24))),
                     title: Text(g.name, style: const TextStyle(fontWeight: FontWeight.w800)),
-                    subtitle: Text('${g.about}\nОпыт ${g.years} лет · ${g.languagesLabel}'),
+                    subtitle: Text('${g.about}\n${context.l10n.guideExperience(g.years, g.languagesLabel)}'),
                     isThreeLine: true,
                     trailing: g == _guide ? Icon(Icons.check_circle, color: scheme.primary) : null,
                   ),
                 ),
               ),
-          Text('Имена гидов вымышленные: приложение учебное.', style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline)),
+          Text(context.l10n.guidesFictional, style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline)),
 
           // 6. Питание
-          _title('Питание · включено в цену'),
+          _title(context.l10n.mealsIncluded),
           for (final meal in _tour.meals)
             Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(meal)),
 
           // 7. Программа
-          _title('Что вас ждёт'),
+          _title(context.l10n.whatAwaits),
           ProgramTimeline(steps: TourProgram.build(widget.place, _tour, _time, _branch)),
-          Text('Время примерное, зависит от дороги и погоды.',
+          Text(context.l10n.timeApprox,
               style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline)),
 
           // 8. Люди и цена
-          _title('Сколько человек'),
+          _title(context.l10n.howMany),
           Row(
             children: [
               IconButton.filledTonal(
@@ -319,13 +320,13 @@ class _BookingScreenState extends State<BookingScreen> {
             decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(20)),
             child: Column(
               children: [
-                _Line(label: '${_tour.emoji} ${_tour.title}', value: '${money(_price)} / чел.'),
-                _Line(label: 'Количество', value: '× $_people'),
-                const _Line(label: 'Питание, гид, транспорт', value: 'включено'),
+                _Line(label: '${_tour.emoji} ${tourTitle(context, _tour)}', value: context.l10n.pricePerPersonShort(money(_price))),
+                _Line(label: context.l10n.quantity, value: '× $_people'),
+                _Line(label: context.l10n.includedItems, value: context.l10n.included),
                 const Divider(height: 24),
                 Row(
                   children: [
-                    Text('Итого', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+                    Text(context.l10n.total, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
                     const Spacer(),
                     AnimatedSwitcher(
                       duration: const Duration(milliseconds: 300),
@@ -346,7 +347,7 @@ class _BookingScreenState extends State<BookingScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          Text('Цены условные, приложение учебное.', style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline)),
+          Text(context.l10n.pricesDemo, style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline)),
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -355,7 +356,7 @@ class _BookingScreenState extends State<BookingScreen> {
           child: FilledButton.icon(
             onPressed: _goToPayment,
             icon: const Icon(Icons.credit_card),
-            label: Text('Перейти к оплате · ${money(_total)}'),
+            label: Text(context.l10n.goToPayment(money(_total))),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
           ),
         ),

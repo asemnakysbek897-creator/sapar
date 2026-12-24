@@ -13,6 +13,7 @@ import '../utils/formatters.dart';
 import '../utils/result.dart';
 import '../utils/service_locator.dart';
 import '../widgets/booking_widgets.dart';
+import '../utils/l10n.dart';
 
 /// Бронирование комбо-тура: город, дата и места, язык, гид, люди и цена.
 class ComboBookingScreen extends StatefulWidget {
@@ -80,9 +81,9 @@ class _ComboBookingScreenState extends State<ComboBookingScreen> {
 
   void _goToPayment() {
     String? problem;
-    if (_date == null) problem = 'Выберите дату начала тура';
-    if (_seatsLeft == 0) problem = 'На эту дату мест нет';
-    if (_guide == null) problem = 'Выберите гида';
+    if (_date == null) problem = context.l10n.chooseStartDate;
+    if (_seatsLeft == 0) problem = context.l10n.noSeats;
+    if (_guide == null) problem = context.l10n.chooseGuide;
     if (problem != null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(problem)));
       return;
@@ -119,8 +120,8 @@ class _ComboBookingScreenState extends State<ComboBookingScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
-          Text('${_combo.days.length} дня · ${_combo.placesCount} мест · гостиницы и питание включены', style: note),
-          _title('Откуда вы'),
+          Text(context.l10n.comboInfo(_combo.days.length, _combo.placesCount), style: note),
+          _title(context.l10n.whereAreYouFrom),
           SegmentedButton<Branch>(
             segments: [for (final b in Branch.values) ButtonSegment(value: b, label: Text(b.city))],
             selected: {_branch},
@@ -129,23 +130,22 @@ class _ComboBookingScreenState extends State<ComboBookingScreen> {
           const SizedBox(height: 8),
           Text(
             _branch == _combo.hub
-                ? '📍 Сбор: ${_combo.hub.city}, ${_combo.hub.meetingPoint}'
-                : '🚆 Поезд ${_branch.fromCity} в ${_combo.hub.city} и обратно включён (+${money(_combo.transferFrom(_branch))}). '
-                    'Встретим на вокзале.',
+                ? context.l10n.meetingPoint('${cityName(context, _combo.hub)}, ${_combo.hub.meetingPoint}')
+                : context.l10n.trainIncluded(fromCity(context, _branch), cityName(context, _combo.hub), money(_combo.transferFrom(_branch))),
             style: note,
           ),
-          _title('Дата начала и свободные места'),
+          _title(context.l10n.startDateAndSeats),
           DayStrip(days: _days, seats: _seatsByDay, selected: _date, onSelect: _selectDay),
           if (_date != null) ...[
             const SizedBox(height: 12),
             SeatsBar(seatsLeft: _seatsLeft, loading: _loadingSeats),
             const SizedBox(height: 6),
             Text(
-              'Тур: ${niceDate(_date!)} — ${niceDate(_date!.add(Duration(days: _combo.days.length - 1)))}',
+              context.l10n.tourDates(localDate(context, _date!), localDate(context, _date!.add(Duration(days: _combo.days.length - 1)))),
               style: note,
             ),
           ],
-          _title('Язык экскурсий'),
+          _title(context.l10n.excursionLanguage),
           SegmentedButton<TourLanguage>(
             segments: [
               for (final l in TourLanguage.values) ButtonSegment(value: l, label: Text('${l.flag} ${l.label}')),
@@ -158,7 +158,7 @@ class _ComboBookingScreenState extends State<ComboBookingScreen> {
               }
             }),
           ),
-          _title('Гид'),
+          _title(context.l10n.guide),
           for (final g in _guides)
             Card(
               shape: RoundedRectangleBorder(
@@ -173,8 +173,8 @@ class _ComboBookingScreenState extends State<ComboBookingScreen> {
                 trailing: g == _guide ? Icon(Icons.check_circle, color: scheme.primary) : null,
               ),
             ),
-          Text('Имена гидов вымышленные: приложение учебное.', style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline)),
-          _title('Сколько человек'),
+          Text(context.l10n.guidesFictional, style: theme.textTheme.bodySmall?.copyWith(color: scheme.outline)),
+          _title(context.l10n.howMany),
           Row(
             children: [
               IconButton.filledTonal(
@@ -193,7 +193,7 @@ class _ComboBookingScreenState extends State<ComboBookingScreen> {
             child: Row(
               children: [
                 Expanded(
-                  child: Text('Итого за ${peopleLabel(_people)}',
+                  child: Text(context.l10n.totalFor(context.l10n.people(_people)),
                       style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
                 ),
                 AnimatedSwitcher(
@@ -213,7 +213,7 @@ class _ComboBookingScreenState extends State<ComboBookingScreen> {
           child: FilledButton.icon(
             onPressed: _goToPayment,
             icon: const Icon(Icons.credit_card),
-            label: Text('Перейти к оплате · ${money(_total)}'),
+            label: Text(context.l10n.goToPayment(money(_total))),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
           ),
         ),

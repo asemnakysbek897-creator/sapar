@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../services/booking_service.dart';
-import '../utils/formatters.dart';
+import '../utils/l10n.dart';
 
 /// Полоска «Свободно 9 из 12 мест»: заполняется с анимацией.
 class SeatsBar extends StatelessWidget {
@@ -19,7 +20,7 @@ class SeatsBar extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(left == 0 ? 'Мест нет 😔' : 'Свободно $left из $total мест в группе',
+        Text(left == 0 ? context.l10n.noSeatsLeft : context.l10n.seatsFree(left, total),
             style: TextStyle(color: color, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
         ClipRRect(
@@ -83,15 +84,15 @@ class DayStrip extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(weekdayShort(day),
+                    Text(DateFormat.E(context.lang).format(day),
                         style: TextStyle(color: isSelected ? Colors.white70 : scheme.outline, fontSize: 12)),
                     Text('${day.day}',
                         style: TextStyle(
                             fontSize: 22, fontWeight: FontWeight.w900, color: isSelected ? Colors.white : null)),
-                    Text(monthShort(day),
+                    Text(DateFormat.MMM(context.lang).format(day),
                         style: TextStyle(color: isSelected ? Colors.white70 : scheme.outline, fontSize: 12)),
                     const SizedBox(height: 2),
-                    Text(left == null ? '…' : (full ? 'нет' : '$left мест'),
+                    Text(left == null ? '…' : (full ? context.l10n.none : context.l10n.seatsShort(left)),
                         style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,

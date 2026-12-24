@@ -42,3 +42,6 @@ String fromCity(BuildContext context, Branch b) => switch (context.lang) {
 
 /// Дата на языке приложения: «20 декабря 2026 г.» / «2026 ж. 20 желтоқсан» / «December 20, 2026».
 String localDate(BuildContext context, DateTime d) => DateFormat.yMMMMd(context.lang).format(d);
+
+/// «из Алматы» → «Из Алматы».
+String capitalize(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);

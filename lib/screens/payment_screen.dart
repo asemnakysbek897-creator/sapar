@@ -12,6 +12,7 @@ import '../utils/constants.dart';
 import '../utils/formatters.dart';
 import '../utils/service_locator.dart';
 import '../widgets/empty_state.dart';
+import '../utils/l10n.dart';
 
 /// Демо-оплата: карта рисуется сразу, пока вводишь данные.
 /// После оплаты — экран «Оплата подтверждена» с кодом брони.
@@ -26,7 +27,7 @@ class PaymentScreen extends StatelessWidget {
     if (draft == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(icon: Icons.error_outline, title: 'Бронь потерялась', message: 'Вернитесь и выберите поездку снова'),
+        body: EmptyState(icon: Icons.error_outline, title: context.l10n.bookingLost, message: context.l10n.bookingLostText),
       );
     }
     return BlocProvider(
@@ -34,7 +35,7 @@ class PaymentScreen extends StatelessWidget {
       child: BlocConsumer<PaymentCubit, PaymentState>(
         listenWhen: (prev, next) => next.status == PaymentStatus.failure,
         listener: (context, state) => ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(state.error ?? 'Оплата не прошла'))),
+            .showSnackBar(SnackBar(content: Text(state.error ?? context.l10n.paymentFailed))),
         builder: (context, state) => AnimatedSwitcher(
           duration: const Duration(milliseconds: 500),
           child: state.status == PaymentStatus.success
@@ -92,7 +93,7 @@ class _PaymentFormState extends State<_PaymentForm> {
     final b = widget.draft;
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Оплата')),
+      appBar: AppBar(title: Text(context.l10n.payment)),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -104,8 +105,7 @@ class _PaymentFormState extends State<_PaymentForm> {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(color: scheme.tertiaryContainer, borderRadius: BorderRadius.circular(14)),
               child: Text(
-                'Демо-оплата: деньги не списываются, номер карты никуда не отправляется. '
-                'Тестовая карта: 4242 4242 4242 4242, любой будущий срок и любой CVV.',
+                context.l10n.demoPaymentNote,
                 style: TextStyle(color: scheme.onTertiaryContainer),
               ),
             ),
@@ -114,14 +114,14 @@ class _PaymentFormState extends State<_PaymentForm> {
               controller: _number,
               keyboardType: TextInputType.number,
               inputFormatters: [CardNumberFormatter()],
-              decoration: const InputDecoration(labelText: 'Номер карты', prefixIcon: Icon(Icons.credit_card)),
+              decoration: InputDecoration(labelText: context.l10n.cardNumber, prefixIcon: const Icon(Icons.credit_card)),
               validator: CardValidators.number,
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _holder,
               textCapitalization: TextCapitalization.characters,
-              decoration: const InputDecoration(labelText: 'Имя на карте', prefixIcon: Icon(Icons.person)),
+              decoration: InputDecoration(labelText: context.l10n.cardHolder, prefixIcon: const Icon(Icons.person)),
               validator: CardValidators.holder,
             ),
             const SizedBox(height: 12),
@@ -132,7 +132,7 @@ class _PaymentFormState extends State<_PaymentForm> {
                     controller: _expiry,
                     keyboardType: TextInputType.number,
                     inputFormatters: [ExpiryFormatter()],
-                    decoration: const InputDecoration(labelText: 'ММ/ГГ'),
+                    decoration: InputDecoration(labelText: context.l10n.expiryHint),
                     validator: CardValidators.expiry,
                   ),
                 ),
@@ -151,7 +151,7 @@ class _PaymentFormState extends State<_PaymentForm> {
             ),
             const SizedBox(height: 20),
             Text('${b.placeName} · ${b.tour.title}', style: const TextStyle(fontWeight: FontWeight.w700)),
-            Text('${niceDate(b.date)}, выезд в ${b.time} · ${peopleLabel(b.people)}'),
+            Text(context.l10n.tripDateLine(localDate(context, b.date), b.time, context.l10n.people(b.people))),
           ],
         ),
       ),
@@ -162,15 +162,15 @@ class _PaymentFormState extends State<_PaymentForm> {
             onPressed: widget.processing ? null : _pay,
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
             child: widget.processing
-                ? const Row(
+                ? Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5)),
-                      SizedBox(width: 12),
-                      Text('Банк проверяет оплату…'),
+                      const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5)),
+                      const SizedBox(width: 12),
+                      Text(context.l10n.bankChecking),
                     ],
                   )
-                : Text('Оплатить ${money(b.total)}'),
+                : Text(context.l10n.payAmount(money(b.total))),
           ),
         ),
       ),
@@ -214,10 +214,10 @@ class _CardPreview extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(holder.isEmpty ? 'ИМЯ ФАМИЛИЯ' : holder.toUpperCase(),
+                  child: Text(holder.isEmpty ? context.l10n.cardHolderPlaceholder : holder.toUpperCase(),
                       style: const TextStyle(color: Colors.white70), overflow: TextOverflow.ellipsis),
                 ),
-                Text(expiry.isEmpty ? 'ММ/ГГ' : expiry, style: const TextStyle(color: Colors.white70)),
+                Text(expiry.isEmpty ? context.l10n.expiryHint : expiry, style: const TextStyle(color: Colors.white70)),
               ],
             ),
           ],
@@ -256,27 +256,27 @@ class _PaymentSuccess extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              Text('Оплата подтверждена!',
+              Text(context.l10n.paymentConfirmed,
                   style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
               const SizedBox(height: 8),
-              Text('Бронь сохранена в «Мои поездки»', style: theme.textTheme.bodyLarge),
+              Text(context.l10n.savedToTrips, style: theme.textTheme.bodyLarge),
               const SizedBox(height: 24),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(18),
                   child: Column(
                     children: [
-                      Text('Код брони', style: TextStyle(color: theme.colorScheme.outline)),
+                      Text(context.l10n.bookingCode, style: TextStyle(color: theme.colorScheme.outline)),
                       Text(booking.code,
                           style: theme.textTheme.headlineSmall
                               ?.copyWith(fontWeight: FontWeight.w900, letterSpacing: 2)),
                       const Divider(height: 24),
                       Text('${booking.placeName} · ${booking.tour.title}', textAlign: TextAlign.center),
-                      Text('${niceDate(booking.date)}, выезд в ${booking.time} · ${peopleLabel(booking.people)}'),
-                      Text('${money(booking.total)} · карта •••• ${booking.cardLast4}'),
+                      Text(context.l10n.tripDateLine(localDate(context, booking.date), booking.time, context.l10n.people(booking.people))),
+                      Text(context.l10n.paidWithCard(money(booking.total), booking.cardLast4)),
                       const SizedBox(height: 8),
-                      Text('📍 Сбор: ${booking.branch.city}, ${booking.branch.meetingPoint}', textAlign: TextAlign.center),
-                      Text('${booking.language.flag} Гид: ${booking.guideName}'),
+                      Text(context.l10n.meetingPoint('${cityName(context, booking.branch)}, ${booking.branch.meetingPoint}'), textAlign: TextAlign.center),
+                      Text('${booking.language.flag} ${context.l10n.guideName(booking.guideName)}'),
                     ],
                   ),
                 ),
@@ -285,11 +285,11 @@ class _PaymentSuccess extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () => context.go(AppRoutes.trips),
                 icon: const Icon(Icons.luggage),
-                label: const Text('Мои поездки'),
+                label: Text(context.l10n.myTrips),
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
               ),
               const SizedBox(height: 8),
-              TextButton(onPressed: () => context.go(AppRoutes.places), child: const Text('К местам')),
+              TextButton(onPressed: () => context.go(AppRoutes.places), child: Text(context.l10n.toPlaces)),
             ],
           ),
         ),
