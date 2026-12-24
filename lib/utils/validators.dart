@@ -22,4 +22,12 @@ class Validators {
     if (v.length < 2) return 'Имя слишком короткое';
     return null;
   }
+
+  /// Телефон: +7 и 10 цифр или 11 цифр, пробелы и дефисы можно.
+  static String? phone(String? value) {
+    final digits = (value ?? '').replaceAll(RegExp(r'[\s\-()+]'), '');
+    if (digits.isEmpty) return 'Введите номер телефона';
+    if (!RegExp(r'^\d{10,12}$').hasMatch(digits)) return 'Неверный номер телефона';
+    return null;
+  }
 }

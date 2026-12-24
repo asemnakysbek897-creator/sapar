@@ -25,6 +25,11 @@ class AuthRepository {
         return true;
       });
 
+  Future<Result<bool>> updatePhone(String phone) => _run(() async {
+        await _service.updatePhone(phone.trim());
+        return true;
+      });
+
   Future<Result<bool>> resetPassword(String email) => _run(() async {
         await _service.resetPassword(email.trim());
         return true;

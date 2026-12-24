@@ -55,7 +55,7 @@ class DayStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return SizedBox(
-      height: 96,
+      height: 108, // хватает места дню, дате, месяцу и «N мест» (раньше было переполнение на 3 px)
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: days.length,

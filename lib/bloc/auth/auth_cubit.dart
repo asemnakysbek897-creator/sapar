@@ -61,6 +61,16 @@ class AuthCubit extends Cubit<AuthState> {
     });
   }
 
+  /// Редактирование профиля: телефон (второе поле).
+  Future<void> updatePhone(String phone, String okText) async {
+    emit(state.copyWith(isLoading: true));
+    final result = await _repository.updatePhone(phone);
+    emit(switch (result) {
+      Ok() => state.copyWith(isLoading: false, info: okText, user: state.user?.copyWith(phone: phone.trim())),
+      Err(:final failure) => state.copyWith(isLoading: false, error: failure.message),
+    });
+  }
+
   Future<void> signOut() => _repository.signOut();
 
   @override

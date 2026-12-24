@@ -67,6 +67,41 @@ class ProfileScreen extends StatelessWidget {
     }
   }
 
+  /// Диалог «Изменить телефон» — второе редактируемое поле профиля.
+  Future<void> _editPhone(BuildContext context, String current) async {
+    final controller = TextEditingController(text: current.isEmpty ? '+7 ' : current);
+    final formKey = GlobalKey<FormState>();
+    final phone = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(context.l10n.editPhone),
+        content: Form(
+          key: formKey,
+          child: TextFormField(
+            controller: controller,
+            autofocus: true,
+            keyboardType: TextInputType.phone,
+            decoration: InputDecoration(labelText: context.l10n.phoneLabel, prefixIcon: const Icon(Icons.phone_outlined)),
+            validator: Validators.phone,
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(context.l10n.cancel)),
+          FilledButton(
+            onPressed: () {
+              if (formKey.currentState!.validate()) Navigator.pop(dialogContext, controller.text.trim());
+            },
+            child: Text(context.l10n.save),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (phone != null && phone != current && context.mounted) {
+      await context.read<AuthCubit>().updatePhone(phone, context.l10n.phoneUpdated);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = context.select((AuthCubit c) => c.state.user);
@@ -112,6 +147,16 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.phone_outlined),
+              title: Text(context.l10n.phoneLabel),
+              subtitle: Text((user?.phone.isNotEmpty ?? false) ? user!.phone : context.l10n.phoneEmpty),
+              trailing: const Icon(Icons.edit_rounded),
+              onTap: () => _editPhone(context, user?.phone ?? ''),
             ),
           ),
           const SizedBox(height: 28),

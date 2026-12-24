@@ -1,17 +1,92 @@
-# sapar
+# Сапар — гид по туристическим объектам Казахстана
 
-A new Flutter project.
+Экзаменационный проект по дисциплине «Разработка приложений для мобильных устройств на Flutter/Dart», тема №6.
 
-## Getting Started
+**Авторы:** Накысбек Асем, Ибраимов Расул, Ильяс Амина (группа Digital marketing 23.314, UIB)
+**Преподаватель:** Молдаш Г. Р.
 
-This project is a starting point for a Flutter application.
+## Описание
 
-A few resources to get you started if this is your first Flutter project:
+«Сапар» помогает выбрать туристическое место Казахстана, прочитать о нём, забронировать и оплатить поездку из ближайшего филиала (Алматы, Астана, Шымкент) и получить совет AI-гида. Основная сущность — **бронь поездки** (создание, просмотр, изменение, отмена).
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Стек
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Задача | Технология |
+|---|---|
+| UI | Flutter, Dart 3, Material 3 |
+| Состояние | flutter_bloc (Cubit) |
+| Навигация | go_router (StatefulShellRoute, 4 вкладки) |
+| DI | get_it |
+| Сеть | dio + retrofit, json_serializable (API Википедии) |
+| Авторизация | firebase_auth (email и пароль) |
+| База | cloud_firestore |
+| Push | firebase_messaging (тема `sapar_news`) |
+| AI-гид | firebase_ai (Gemini через Firebase AI Logic) + firebase_app_check |
+| Локальные настройки | shared_preferences (язык, тема, онбординг) |
+| Локализация | flutter_localizations, intl, gen-l10n: қазақша, русский, English |
+
+## Функции
+
+- регистрация, вход, восстановление пароля, сохранение сессии, выход;
+- 4 вкладки: «Места», «Поездки», «Избранное», «Профиль»;
+- 32 места: описание и фото из API Википедии на трёх языках, поиск и фильтр;
+- бронирование: филиал, формат, дата со свободными местами (группа до 20 человек), гид, количество людей;
+- демо-оплата: проверка карты алгоритмом Луна, сохраняются только 4 последние цифры;
+- «Мои поездки»: изменение даты и количества людей, отмена (CRUD в Firestore);
+- отзывы и оценки, избранное, 6 комбо-туров;
+- профиль: просмотр email, изменение имени и телефона, тема, язык;
+- push-уведомления на открытом и свёрнутом приложении, по нажатию открывается место;
+- AI-гид, который советует только места из каталога приложения;
+- анимации: Hero-переход фото, появление карточек, индикатор набора текста AI.
+
+## Структура
+
+```
+lib/
+  screens/       экраны (15)
+  widgets/       переиспользуемые компоненты (19)
+  bloc/          Cubit-ы и состояния
+  models/        модели данных
+  services/      Firebase, API Википедии, push, AI
+  repositories/  репозитории, результат Ok / Err
+  utils/         тема, маршруты, валидаторы, get_it
+  l10n/          ARB-файлы kk, ru, en
+```
+
+## Запуск
+
+1. Установить Flutter SDK 3.x и Android Studio (эмулятор Android).
+2. `flutter pub get`
+3. `flutter run`
+
+Сборка APK: `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk`.
+
+## Настройка Firebase
+
+1. Создать проект в [Firebase Console](https://console.firebase.google.com), добавить Android-приложение с пакетом `kz.uib.sapar`.
+2. Скачать `google-services.json` в `android/app/`.
+3. Включить **Authentication → Email/Password**.
+4. Создать **Cloud Firestore** и опубликовать правила: личные данные `users/{uid}` доступны только владельцу, отзывы `places/{id}/reviews` — всем вошедшим, счётчики `tours/{id}` — всем вошедшим.
+5. **Cloud Messaging** работает без настройки. Тестовый push: Messaging → New campaign → тема `sapar_news`, в данных можно указать `placeId`, например `charyn`.
+6. **AI Logic** → Gemini Developer API; **App Check** → зарегистрировать debug-токен эмулятора (он выводится в Debug Console при запуске).
+
+## API
+
+MediaWiki Action API (`ru/kk/en.wikipedia.org/w/api.php`): открытый, без ключа, ограничение — не более 20 описаний за один запрос, поэтому места загружаются пачками по 15.
+
+## Тестовые данные
+
+Тестовая карта для демо-оплаты: `4242 4242 4242 4242`, любой будущий срок, любой CVV. Тестовый аккаунт создаётся на экране регистрации.
+
+## Скриншоты
+
+| Главная | Место | Бронирование | Оплата |
+|---|---|---|---|
+| ![](docs/screenshots/home.png) | ![](docs/screenshots/place.png) | ![](docs/screenshots/booking.png) | ![](docs/screenshots/payment.png) |
+
+## Известные ограничения
+
+- оплата демонстрационная, без банка; цены и имена гидов условные;
+- AI-гид в релизной сборке на других телефонах работает только после регистрации приложения в Play Integrity;
+- проверено на Android, сборка под iOS не настраивалась;
+- без интернета каталог показывается без фото.

@@ -53,7 +53,15 @@ class _PlacesView extends StatelessWidget {
       body: BlocConsumer<PlacesCubit, PlacesState>(
         listenWhen: (prev, next) => next.error != null && prev.error != next.error,
         listener: (context, state) => ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.noPhotosError(state.error!))),
+          SnackBar(
+            content: Text(context.l10n.noPhotosError(state.error!)),
+            duration: const Duration(seconds: 6),
+            // Повтор запроса к API Википедии
+            action: SnackBarAction(
+              label: context.l10n.retry,
+              onPressed: () => context.read<PlacesCubit>().load(force: true),
+            ),
+          ),
         ),
         builder: (context, state) {
           final places = state.visible;

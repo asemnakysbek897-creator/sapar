@@ -38,7 +38,7 @@ Future<void> setupDependencies() async {
   // Сервисы — работа с внешним миром
   final prefs = await SharedPreferences.getInstance();
   sl.registerSingleton<PreferencesService>(PreferencesService(prefs));
-  sl.registerLazySingleton<AuthService>(() => AuthService(FirebaseAuth.instance));
+  sl.registerLazySingleton<AuthService>(() => AuthService(FirebaseAuth.instance, FirebaseFirestore.instance));
 
   // Репозитории — посредники между сервисами и логикой
   sl.registerLazySingleton<SettingsRepository>(() => SettingsRepository(sl()));
