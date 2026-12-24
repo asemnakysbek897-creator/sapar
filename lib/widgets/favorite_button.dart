@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../bloc/favorites/favorites_cubit.dart';
 import '../utils/service_locator.dart';
+import '../utils/l10n.dart';
 
 /// Сердечко «В избранное». При нажатии подпрыгивает и краснеет.
 class FavoriteButton extends StatelessWidget {
@@ -34,13 +35,13 @@ class FavoriteButton extends StatelessWidget {
           color: onImage ? Colors.white.withValues(alpha: 0.9) : Colors.transparent,
           shape: const CircleBorder(),
           child: IconButton(
-            tooltip: liked ? 'Убрать из избранного' : 'В избранное',
+            tooltip: liked ? context.l10n.removeFavorite : context.l10n.addFavorite,
             onPressed: () {
               cubit.toggle(placeId);
               ScaffoldMessenger.of(context).hideCurrentSnackBar();
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                 duration: const Duration(seconds: 1),
-                content: Text(liked ? 'Убрано из избранного' : 'Добавлено в избранное ❤️'),
+                content: Text(liked ? context.l10n.removedFavorite : context.l10n.addedFavorite),
               ));
             },
             icon: icon,

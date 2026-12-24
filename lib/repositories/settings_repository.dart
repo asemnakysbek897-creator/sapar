@@ -17,6 +17,11 @@ class SettingsRepository {
 
   Future<void> saveThemeMode(ThemeMode mode) => _prefs.setThemeMode(mode.name);
 
+  /// Язык приложения: kk, ru или en. По умолчанию — русский.
+  Locale loadLocale() => Locale(_prefs.language ?? 'ru');
+
+  Future<void> saveLocale(Locale locale) => _prefs.setLanguage(locale.languageCode);
+
   bool get onboardingSeen => _prefs.onboardingSeen;
 
   Future<void> completeOnboarding() => _prefs.setOnboardingSeen();

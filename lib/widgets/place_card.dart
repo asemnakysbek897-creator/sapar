@@ -7,6 +7,7 @@ import '../services/review_service.dart';
 import 'rating_stars.dart';
 import 'favorite_button.dart';
 import 'place_image.dart';
+import '../utils/l10n.dart';
 
 /// Карточка места в списке: фото, название, регион и короткое описание.
 class PlaceCard extends StatelessWidget {
@@ -54,7 +55,7 @@ class PlaceCard extends StatelessWidget {
                       color: Colors.white.withValues(alpha: 0.9),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text('${place.category.emoji} ${place.category.label}',
+                    child: Text('${place.category.emoji} ${categoryLabel(context, place.category)}',
                         style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.black87)),
                   ),
                 ),
@@ -88,7 +89,7 @@ class PlaceCard extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(child: RatingRow(rating: rating)),
-                      Text('от ${money(Branch.minPrice(place))}',
+                      Text(context.l10n.fromPrice(money(Branch.minPrice(place))),
                           style: TextStyle(fontWeight: FontWeight.w900, color: theme.colorScheme.primary)),
                     ],
                   ),

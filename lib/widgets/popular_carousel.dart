@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/place.dart';
 import 'place_image.dart';
 import 'pressable.dart';
+import '../utils/l10n.dart';
 
 /// «Популярное»: листаем карточки пальцем.
 /// Карточка в центре крупная и яркая, соседние — меньше и бледнее.
@@ -115,7 +116,7 @@ class _PopularCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('⭐ Популярное', style: TextStyle(color: Colors.amber.shade300, fontWeight: FontWeight.w700)),
+                    Text(context.l10n.popularBadge, style: TextStyle(color: Colors.amber.shade300, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 4),
                     Text(place.name,
                         maxLines: 2,

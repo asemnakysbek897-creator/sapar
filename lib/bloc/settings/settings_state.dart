@@ -6,17 +6,20 @@ import 'package:flutter/material.dart';
 class SettingsState extends Equatable {
   final ThemeMode themeMode;
   final bool onboardingSeen;
+  final Locale locale;
 
   const SettingsState({
     this.themeMode = ThemeMode.system,
     this.onboardingSeen = false,
+    this.locale = const Locale('ru'),
   });
 
-  SettingsState copyWith({ThemeMode? themeMode, bool? onboardingSeen}) => SettingsState(
+  SettingsState copyWith({ThemeMode? themeMode, bool? onboardingSeen, Locale? locale}) => SettingsState(
         themeMode: themeMode ?? this.themeMode,
         onboardingSeen: onboardingSeen ?? this.onboardingSeen,
+        locale: locale ?? this.locale,
       );
 
   @override
-  List<Object> get props => [themeMode, onboardingSeen];
+  List<Object> get props => [themeMode, onboardingSeen, locale];
 }

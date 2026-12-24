@@ -16,6 +16,7 @@ import '../widgets/place_card.dart';
 import '../widgets/popular_carousel.dart';
 import '../widgets/pressable.dart';
 import '../widgets/skeleton_card.dart';
+import '../utils/l10n.dart';
 
 /// Вкладка «Места»: шапка с поиском, категории и список мест из API.
 class PlacesScreen extends StatelessWidget {
@@ -45,7 +46,7 @@ class _PlacesView extends StatelessWidget {
       body: BlocConsumer<PlacesCubit, PlacesState>(
         listenWhen: (prev, next) => next.error != null && prev.error != next.error,
         listener: (context, state) => ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${state.error}. Показаны места без фото')),
+          SnackBar(content: Text(context.l10n.noPhotosError(state.error!))),
         ),
         builder: (context, state) {
           final places = state.visible;
@@ -56,7 +57,7 @@ class _PlacesView extends StatelessWidget {
                 const SliverToBoxAdapter(child: _Header()),
                 // «Популярное» показываем, когда нет поиска и выбраны «Все»
                 if (state.status != PlacesStatus.loading && state.category == null && state.query.isEmpty) ...[
-                  const SliverToBoxAdapter(child: _SectionTitle('Популярное')),
+                  SliverToBoxAdapter(child: _SectionTitle(context.l10n.popular)),
                   SliverToBoxAdapter(
                     child: PopularCarousel(
                       places: state.all.where((p) => _popular.contains(p.id)).toList(),
@@ -66,7 +67,7 @@ class _PlacesView extends StatelessWidget {
                 ],
                 // Комбо-туры: несколько мест за несколько дней
                 if (state.status != PlacesStatus.loading && state.category == null && state.query.isEmpty) ...[
-                  const SliverToBoxAdapter(child: _SectionTitle('Комбо-туры · несколько мест за раз')),
+                  SliverToBoxAdapter(child: _SectionTitle(context.l10n.combos)),
                   SliverToBoxAdapter(
                     child: SizedBox(
                       height: 210,
@@ -85,19 +86,19 @@ class _PlacesView extends StatelessWidget {
                 ],
                 SliverToBoxAdapter(child: _Categories(selected: state.category)),
                 if (state.status != PlacesStatus.loading)
-                  SliverToBoxAdapter(child: _SectionTitle('Все места · ${places.length}')),
+                  SliverToBoxAdapter(child: _SectionTitle(context.l10n.allPlaces(places.length))),
                 if (state.status == PlacesStatus.loading)
                   SliverPadding(
                     padding: const EdgeInsets.all(16),
                     sliver: SliverList.builder(itemCount: 3, itemBuilder: (_, __) => const SkeletonCard()),
                   )
                 else if (places.isEmpty)
-                  const SliverFillRemaining(
+                  SliverFillRemaining(
                     hasScrollBody: false,
                     child: EmptyState(
                       icon: Icons.search_off_rounded,
-                      title: 'Ничего не нашлось',
-                      message: 'Попробуйте другое название или категорию',
+                      title: context.l10n.nothingFound,
+                      message: context.l10n.nothingFoundHint,
                     ),
                   )
                 else
@@ -150,12 +151,12 @@ class _HeaderState extends State<_Header> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
-  /// Приветствие по времени суток (на казахском).
+  /// Приветствие по времени суток (в ru и kk — по-казахски).
   String get _greeting {
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'Қайырлы таң! ☀️';
-    if (hour < 18) return 'Қайырлы күн! 👋';
-    return 'Қайырлы кеш! 🌙';
+    if (hour < 12) return context.l10n.goodMorning;
+    if (hour < 18) return context.l10n.goodDay;
+    return context.l10n.goodEvening;
   }
 
   @override
@@ -201,16 +202,16 @@ class _HeaderState extends State<_Header> with SingleTickerProviderStateMixin {
                 children: [
                   Text(_greeting, style: const TextStyle(color: Colors.white70, fontSize: 16)),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Куда поедем\nпо Казахстану?',
-                    style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w900, height: 1.1),
+                  Text(
+                    context.l10n.whereToGo,
+                    style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w900, height: 1.1),
                   ),
                   const SizedBox(height: 18),
                   TextField(
                     onChanged: context.read<PlacesCubit>().search,
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
-                      hintText: 'Найти место или регион',
+                      hintText: context.l10n.searchHint,
                       prefixIcon: const Icon(Icons.search),
                       filled: true,
                       fillColor: Colors.white,
@@ -261,7 +262,7 @@ class _Categories extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: ChoiceChip(
-              label: const Text('🇰🇿 Все'),
+              label: Text(context.l10n.all),
               selected: selected == null,
               onSelected: (_) => cubit.selectCategory(null),
             ),
@@ -270,7 +271,7 @@ class _Categories extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: 8),
               child: ChoiceChip(
-                label: Text('${category.emoji} ${category.label}'),
+                label: Text('${category.emoji} ${categoryLabel(context, category)}'),
                 selected: selected == category,
                 onSelected: (_) => cubit.selectCategory(category),
               ),

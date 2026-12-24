@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/review_service.dart';
+import '../utils/l10n.dart';
 
 /// Звёзды из 5, как в магазинах: целые, половинки и пустые.
 class RatingStars extends StatelessWidget {
@@ -33,11 +34,7 @@ class RatingRow extends StatelessWidget {
 
   const RatingRow({super.key, required this.rating});
 
-  static String countLabel(int n) {
-    if (n % 10 == 1 && n % 100 != 11) return '$n оценка';
-    if ([2, 3, 4].contains(n % 10) && ![12, 13, 14].contains(n % 100)) return '$n оценки';
-    return '$n оценок';
-  }
+  static String countLabel(BuildContext context, int n) => context.l10n.ratingsCount(n);
 
   @override
   Widget build(BuildContext context) {
@@ -47,14 +44,14 @@ class RatingRow extends StatelessWidget {
       return Row(children: [
         const RatingStars(value: 0),
         const SizedBox(width: 6),
-        Text('Пока нет оценок', style: TextStyle(color: outline)),
+        Text(context.l10n.noRatings, style: TextStyle(color: outline)),
       ]);
     }
     return Row(children: [
       RatingStars(value: r.average),
       const SizedBox(width: 6),
       Text(r.average.toStringAsFixed(1), style: const TextStyle(fontWeight: FontWeight.w800)),
-      Text(' · ${countLabel(r.count)}', style: TextStyle(color: outline)),
+      Text(' · ${countLabel(context, r.count)}', style: TextStyle(color: outline)),
     ]);
   }
 }

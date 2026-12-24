@@ -6,6 +6,7 @@ import '../bloc/settings/settings_cubit.dart';
 import '../utils/app_theme.dart';
 import '../utils/constants.dart';
 import '../widgets/sapar_logo.dart';
+import '../utils/l10n.dart';
 
 /// Заставка: логотип «пружинит», затем появляется название.
 /// После анимации решаем, куда идти: в онбординг (первый запуск) или сразу в приложение.
@@ -72,13 +73,13 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
             const SizedBox(height: 24),
             FadeTransition(
               opacity: _fade,
-              child: const Column(
+              child: Column(
                 children: [
-                  Text('Сапар',
-                      style: TextStyle(color: Colors.white, fontSize: 42, fontWeight: FontWeight.w900)),
-                  SizedBox(height: 6),
-                  Text('Қазақстан бойынша саяхат',
-                      style: TextStyle(color: AppColors.gold, fontSize: 16, fontWeight: FontWeight.w600)),
+                  Text(context.l10n.appTitle,
+                      style: const TextStyle(color: Colors.white, fontSize: 42, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 6),
+                  Text(context.l10n.splashSubtitle,
+                      style: const TextStyle(color: AppColors.gold, fontSize: 16, fontWeight: FontWeight.w600)),
                 ],
               ),
             ),

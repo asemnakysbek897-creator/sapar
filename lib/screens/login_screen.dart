@@ -9,6 +9,7 @@ import '../utils/validators.dart';
 import '../widgets/auth_header.dart';
 import '../widgets/loading_button.dart';
 import '../widgets/password_field.dart';
+import '../utils/l10n.dart';
 
 /// Экран входа по email и паролю (Firebase Authentication).
 class LoginScreen extends StatefulWidget {
@@ -41,7 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final error = Validators.email(_email.text);
     if (error != null) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Введите email, чтобы восстановить пароль')));
+          .showSnackBar(SnackBar(content: Text(context.l10n.enterEmailToReset)));
       return;
     }
     context.read<AuthCubit>().resetPassword(_email.text);
@@ -65,7 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
         builder: (context, state) => SingleChildScrollView(
           child: Column(
             children: [
-              const AuthHeader(title: 'С возвращением!', subtitle: 'Войдите, чтобы продолжить путешествие'),
+              AuthHeader(title: context.l10n.welcomeBack, subtitle: context.l10n.loginSubtitle),
               Padding(
                 padding: const EdgeInsets.all(24),
                 child: Form(
@@ -87,6 +88,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 14),
                       PasswordField(
                         controller: _password,
+                        label: context.l10n.password,
                         validator: Validators.password,
                         onSubmitted: _submit,
                       ),
@@ -94,19 +96,19 @@ class _LoginScreenState extends State<LoginScreen> {
                         alignment: Alignment.centerRight,
                         child: TextButton(
                           onPressed: state.isLoading ? null : _forgotPassword,
-                          child: const Text('Забыли пароль?'),
+                          child: Text(context.l10n.forgotPassword),
                         ),
                       ),
                       const SizedBox(height: 8),
-                      LoadingButton(label: 'Войти', isLoading: state.isLoading, onPressed: _submit),
+                      LoadingButton(label: context.l10n.signIn, isLoading: state.isLoading, onPressed: _submit),
                       const SizedBox(height: 16),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Text('Нет аккаунта?'),
+                          Text(context.l10n.noAccount),
                           TextButton(
                             onPressed: () => context.push(AppRoutes.register),
-                            child: const Text('Зарегистрироваться'),
+                            child: Text(context.l10n.signUp),
                           ),
                         ],
                       ),

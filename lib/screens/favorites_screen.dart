@@ -12,6 +12,7 @@ import '../utils/service_locator.dart';
 import '../widgets/appear.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/place_image.dart';
+import '../utils/l10n.dart';
 
 /// Вкладка «Избранное»: места, которые пользователь хочет посетить.
 /// Свайп влево — убрать, нажатие — открыть место.
@@ -23,7 +24,7 @@ class FavoritesScreen extends StatelessWidget {
     final cubit = sl<FavoritesCubit>();
     final places = sl<PlacesRepository>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Хочу посетить')),
+      appBar: AppBar(title: Text(context.l10n.wantToVisit)),
       body: BlocBuilder<FavoritesCubit, FavoritesState>(
         bloc: cubit,
         builder: (context, state) {
@@ -32,9 +33,9 @@ class FavoritesScreen extends StatelessWidget {
           if (list.isEmpty) {
             return EmptyState(
               icon: Icons.favorite_rounded,
-              title: 'Пока пусто',
-              message: 'Нажмите на сердечко у места, и оно появится здесь',
-              actionLabel: 'Смотреть места',
+              title: context.l10n.emptyFavTitle,
+              message: context.l10n.emptyFavText,
+              actionLabel: context.l10n.seePlaces,
               onAction: () => context.go(AppRoutes.places),
             );
           }
@@ -45,7 +46,7 @@ class FavoritesScreen extends StatelessWidget {
               if (i == 0) {
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: Text('${list.length} ${_placesWord(list.length)} в планах · свайп влево — убрать',
+                  child: Text(context.l10n.favHeader(list.length),
                       style: TextStyle(color: Theme.of(context).colorScheme.outline)),
                 );
               }
@@ -72,12 +73,6 @@ class FavoritesScreen extends StatelessWidget {
         },
       ),
     );
-  }
-
-  static String _placesWord(int n) {
-    if (n % 10 == 1 && n % 100 != 11) return 'место';
-    if ([2, 3, 4].contains(n % 10) && ![12, 13, 14].contains(n % 100)) return 'места';
-    return 'мест';
   }
 }
 
@@ -107,7 +102,7 @@ class _FavoriteTile extends StatelessWidget {
                     Text(place.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                     Text('${place.category.emoji} ${place.region}', style: TextStyle(color: scheme.outline)),
                     const SizedBox(height: 6),
-                    Text('от ${money(Branch.minPrice(place))} · ${Branch.nearest(place).city}',
+                    Text('${context.l10n.fromPrice(money(Branch.minPrice(place)))} · ${cityName(context, Branch.nearest(place))}',
                         style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700)),
                   ],
                 ),

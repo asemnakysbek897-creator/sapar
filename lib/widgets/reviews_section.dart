@@ -3,10 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../bloc/reviews/reviews_cubit.dart';
 import '../services/review_service.dart';
-import '../utils/formatters.dart';
 import '../utils/service_locator.dart';
 import 'rating_stars.dart';
 import '../models/review.dart';
+import '../utils/l10n.dart';
 
 /// Блок «Отзывы» на экране места: средняя оценка, список и кнопка «Оставить отзыв».
 class ReviewsSection extends StatelessWidget {
@@ -27,7 +27,7 @@ class ReviewsSection extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Text('Отзывы', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                  Text(context.l10n.reviews, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
                   const SizedBox(width: 10),
                   if (state.reviews.isNotEmpty) ...[
                     const Icon(Icons.star_rounded, color: Colors.amber),
@@ -38,7 +38,7 @@ class ReviewsSection extends StatelessWidget {
                   TextButton.icon(
                     onPressed: () => _write(context, cubit),
                     icon: const Icon(Icons.rate_review_outlined),
-                    label: const Text('Оставить'),
+                    label: Text(context.l10n.leaveReview),
                   ),
                 ],
               ),
@@ -52,7 +52,7 @@ class ReviewsSection extends StatelessWidget {
               else if (state.error != null)
                 Text(state.error!, style: TextStyle(color: theme.colorScheme.error))
               else if (state.reviews.isEmpty)
-                Text('Пока нет отзывов. Будьте первым, кто расскажет об этом месте!',
+                Text(context.l10n.noReviews,
                     style: TextStyle(color: theme.colorScheme.outline))
               else
                 for (final r in state.reviews)
@@ -71,12 +71,12 @@ class ReviewsSection extends StatelessWidget {
                         children: [
                           if (r.text.isNotEmpty) Text(r.text),
                           if (r.createdAt != null)
-                            Text(niceDate(r.createdAt!), style: theme.textTheme.bodySmall),
+                            Text(localDate(context, r.createdAt!), style: theme.textTheme.bodySmall),
                         ],
                       ),
                       trailing: r.userId == cubit.myId
                           ? IconButton(
-                              tooltip: 'Удалить мой отзыв',
+                              tooltip: context.l10n.deleteMyReview,
                               icon: const Icon(Icons.delete_outline),
                               onPressed: () => cubit.delete(r),
                             )
@@ -129,7 +129,7 @@ class _WriteSheetState extends State<_WriteSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Ваш отзыв', style: Theme.of(context).textTheme.titleLarge),
+          Text(context.l10n.yourReview, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -152,7 +152,7 @@ class _WriteSheetState extends State<_WriteSheet> {
             controller: _text,
             maxLines: 4,
             maxLength: 300,
-            decoration: const InputDecoration(hintText: 'Что понравилось? Что посоветуете?'),
+            decoration: InputDecoration(hintText: context.l10n.reviewHint),
           ),
           const SizedBox(height: 8),
           FilledButton(
@@ -163,7 +163,7 @@ class _WriteSheetState extends State<_WriteSheet> {
                     final error = await widget.cubit.add(_rating, _text.text);
                     if (context.mounted) Navigator.pop(context, error);
                   },
-            child: Text(_sending ? 'Отправляем…' : 'Опубликовать'),
+            child: Text(_sending ? context.l10n.sending : context.l10n.publish),
           ),
         ],
       ),
@@ -193,7 +193,7 @@ class _RatingSummary extends StatelessWidget {
               const SizedBox(height: 4),
               RatingStars(value: average, size: 16),
               const SizedBox(height: 4),
-              Text(RatingRow.countLabel(reviews.length), style: TextStyle(color: scheme.outline, fontSize: 12)),
+              Text(RatingRow.countLabel(context, reviews.length), style: TextStyle(color: scheme.outline, fontSize: 12)),
             ],
           ),
           const SizedBox(width: 18),

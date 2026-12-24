@@ -15,7 +15,14 @@ class SettingsCubit extends Cubit<SettingsState> {
   void load() => emit(SettingsState(
         themeMode: _repository.loadThemeMode(),
         onboardingSeen: _repository.onboardingSeen,
+        locale: _repository.loadLocale(),
       ));
+
+  /// Сменить язык: интерфейс перерисуется сразу, выбор сохранится в телефоне.
+  Future<void> setLocale(Locale locale) async {
+    emit(state.copyWith(locale: locale));
+    await _repository.saveLocale(locale);
+  }
 
   Future<void> setThemeMode(ThemeMode mode) async {
     emit(state.copyWith(themeMode: mode));

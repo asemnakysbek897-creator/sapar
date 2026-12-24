@@ -13,6 +13,7 @@ import '../widgets/empty_state.dart';
 import '../widgets/favorite_button.dart';
 import '../widgets/place_image.dart';
 import '../widgets/reviews_section.dart';
+import '../utils/l10n.dart';
 
 /// Экран одного места: большое фото (Hero), регион, категория и описание.
 class PlaceDetailsScreen extends StatelessWidget {
@@ -27,7 +28,7 @@ class PlaceDetailsScreen extends StatelessWidget {
     if (place == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(icon: Icons.help_outline, title: 'Место не найдено', message: 'Вернитесь к списку'),
+        body: EmptyState(icon: Icons.help_outline, title: context.l10n.placeNotFound, message: context.l10n.backToList),
       );
     }
     final theme = Theme.of(context);
@@ -38,7 +39,7 @@ class PlaceDetailsScreen extends StatelessWidget {
           child: FilledButton.icon(
             onPressed: () => context.push('${AppRoutes.places}/place/${place.id}/book', extra: place),
             icon: const Icon(Icons.event_available),
-            label: const Text('Забронировать поездку'),
+            label: Text(context.l10n.bookTrip),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
           ),
         ),
@@ -82,29 +83,35 @@ class PlaceDetailsScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: _InfoTile(icon: Icons.place, title: 'Регион', value: place.region)),
+                        Expanded(child: _InfoTile(icon: Icons.place, title: context.l10n.region, value: place.region)),
                         const SizedBox(width: 12),
                         Expanded(
                           child: _InfoTile(
                             icon: Icons.category,
-                            title: 'Категория',
-                            value: '${place.category.emoji} ${place.category.label}',
+                            title: context.l10n.category,
+                            value: '${place.category.emoji} ${categoryLabel(context, place.category)}',
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 24),
-                    Text('О месте', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                    Text(context.l10n.aboutPlace, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
                     const SizedBox(height: 10),
+                    if (context.lang != 'ru')
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Text('🌐 ${context.l10n.descriptionInRussian}',
+                            style: TextStyle(color: theme.colorScheme.outline, fontStyle: FontStyle.italic)),
+                      ),
                     Text(place.description, style: theme.textTheme.bodyLarge?.copyWith(height: 1.5)),
                     const SizedBox(height: 16),
                     if (place.extract != null)
-                      Text('Описание и фото: Википедия',
+                      Text(context.l10n.wikiSource,
                           style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
                     const SizedBox(height: 28),
-                    Text('Туры и цены', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                    Text(context.l10n.toursAndPrices, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
                     const SizedBox(height: 4),
-                    Text('Цены из ближайшего филиала (${Branch.nearest(place).city}). Из других городов цена другая — она зависит от дороги. Питание, гид и транспорт включены.',
+                    Text(context.l10n.pricesNote(cityName(context, Branch.nearest(place))),
                         style: TextStyle(color: theme.colorScheme.outline)),
                     const SizedBox(height: 10),
                     for (final t in TourOption.single.where((t) => t.fits(Branch.nearest(place).hoursTo(place))))
@@ -112,9 +119,9 @@ class PlaceDetailsScreen extends StatelessWidget {
                         margin: const EdgeInsets.only(bottom: 8),
                         child: ListTile(
                           leading: Text(t.emoji, style: const TextStyle(fontSize: 28)),
-                          title: Text(t.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                          title: Text(tourTitle(context, t), style: const TextStyle(fontWeight: FontWeight.w700)),
                           subtitle: Text(t.meals.join('\n')),
-                          trailing: Text('${money(t.priceFor(Branch.nearest(place).hoursTo(place)))}\nза чел.',
+                          trailing: Text('${money(t.priceFor(Branch.nearest(place).hoursTo(place)))}\n${context.l10n.perPerson}',
                               textAlign: TextAlign.end, style: const TextStyle(fontWeight: FontWeight.w800)),
                         ),
                       ),

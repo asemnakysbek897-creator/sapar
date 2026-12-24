@@ -7,6 +7,7 @@ import '../utils/validators.dart';
 import '../widgets/auth_header.dart';
 import '../widgets/loading_button.dart';
 import '../widgets/password_field.dart';
+import '../utils/l10n.dart';
 
 /// Экран регистрации: имя, email, пароль и повтор пароля.
 class RegisterScreen extends StatefulWidget {
@@ -54,7 +55,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             children: [
               Stack(
                 children: [
-                  const AuthHeader(title: 'Регистрация', subtitle: 'Создайте аккаунт за минуту'),
+                  AuthHeader(title: context.l10n.registration, subtitle: context.l10n.registerSubtitle),
                   SafeArea(
                     child: IconButton(
                       icon: const Icon(Icons.arrow_back, color: Colors.white),
@@ -75,9 +76,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         textCapitalization: TextCapitalization.words,
                         textInputAction: TextInputAction.next,
                         validator: Validators.name,
-                        decoration: const InputDecoration(
-                          labelText: 'Имя',
-                          prefixIcon: Icon(Icons.person_outline),
+                        decoration: InputDecoration(
+                          labelText: context.l10n.nameLabel,
+                          prefixIcon: const Icon(Icons.person_outline),
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -94,19 +95,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       const SizedBox(height: 14),
                       PasswordField(
                         controller: _password,
+                        label: context.l10n.password,
                         validator: Validators.password,
                         textInputAction: TextInputAction.next,
                       ),
                       const SizedBox(height: 14),
                       PasswordField(
                         controller: _confirm,
-                        label: 'Повторите пароль',
-                        validator: (v) => v != _password.text ? 'Пароли не совпадают' : null,
+                        label: context.l10n.repeatPassword,
+                        validator: (v) => v != _password.text ? context.l10n.passwordsDontMatch : null,
                         onSubmitted: _submit,
                       ),
                       const SizedBox(height: 24),
                       LoadingButton(
-                        label: 'Создать аккаунт',
+                        label: context.l10n.createAccount,
                         isLoading: state.isLoading,
                         onPressed: _submit,
                       ),

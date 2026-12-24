@@ -10,6 +10,7 @@ import '../utils/formatters.dart';
 import '../utils/service_locator.dart';
 import '../widgets/appear.dart';
 import '../widgets/empty_state.dart';
+import '../utils/l10n.dart';
 
 /// Вкладка «Мои поездки»: брони из Firestore. Можно изменить или отменить.
 class TripsScreen extends StatelessWidget {
@@ -20,7 +21,7 @@ class TripsScreen extends StatelessWidget {
     return BlocProvider(
       create: (_) => sl<TripsCubit>()..start(),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Мои поездки')),
+        appBar: AppBar(title: Text(context.l10n.myTrips)),
         body: BlocConsumer<TripsCubit, TripsState>(
           listenWhen: (prev, next) => next.error != null || next.info != null,
           listener: (context, state) => ScaffoldMessenger.of(context)
@@ -30,9 +31,9 @@ class TripsScreen extends StatelessWidget {
             if (state.trips.isEmpty) {
               return EmptyState(
                 icon: Icons.luggage_rounded,
-                title: 'Пока нет поездок',
-                message: 'Выберите место, забронируйте тур, и он появится здесь',
-                actionLabel: 'Выбрать место',
+                title: context.l10n.noTrips,
+                message: context.l10n.noTripsText,
+                actionLabel: context.l10n.choosePlace,
                 onAction: () => context.go(AppRoutes.places),
               );
             }
@@ -75,8 +76,8 @@ class _TripCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(trip.placeName, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                  Text(trip.tour.title),
-                  Text('${niceDate(trip.date)}, выезд в ${trip.time} · ${peopleLabel(trip.people)}',
+                  Text(tourTitle(context, trip.tour)),
+                  Text(context.l10n.tripDateLine(localDate(context, trip.date), trip.time, context.l10n.people(trip.people)),
                       style: TextStyle(color: theme.colorScheme.outline)),
                   const SizedBox(height: 6),
                   Row(
@@ -87,15 +88,15 @@ class _TripCard extends StatelessWidget {
                           color: const Color(0xFF2EAD5B).withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Text('✅ Оплачено',
-                            style: TextStyle(color: Color(0xFF2EAD5B), fontWeight: FontWeight.w700)),
+                        child: Text(context.l10n.paid,
+                            style: const TextStyle(color: Color(0xFF2EAD5B), fontWeight: FontWeight.w700)),
                       ),
                       const SizedBox(width: 8),
                       Text(money(trip.total), style: const TextStyle(fontWeight: FontWeight.w800)),
                     ],
                   ),
-                  Text('🚌 ${trip.branch.city}, ${trip.branch.meetingPoint}', style: theme.textTheme.bodySmall),
-                  Text('${trip.language.flag} Гид ${trip.guideName} · код ${trip.code}', style: theme.textTheme.bodySmall),
+                  Text('🚌 ${cityName(context, trip.branch)}, ${trip.branch.meetingPoint}', style: theme.textTheme.bodySmall),
+                  Text('${trip.language.flag} ${context.l10n.guideCode(trip.guideName, trip.code)}', style: theme.textTheme.bodySmall),
                 ],
               ),
             ),
@@ -112,20 +113,20 @@ class _TripCard extends StatelessWidget {
                   final ok = await showDialog<bool>(
                     context: context,
                     builder: (dialogContext) => AlertDialog(
-                      title: const Text('Отменить бронь?'),
-                      content: Text('${trip.placeName}, ${niceDate(trip.date)}'),
+                      title: Text(context.l10n.cancelBookingQuestion),
+                      content: Text('${trip.placeName}, ${localDate(context, trip.date)}'),
                       actions: [
-                        TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Нет')),
-                        FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('Отменить')),
+                        TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(context.l10n.no)),
+                        FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: Text(context.l10n.cancelConfirm)),
                       ],
                     ),
                   );
                   if (ok == true) cubit.cancel(trip);
                 }
               },
-              itemBuilder: (_) => const [
-                PopupMenuItem(value: 'edit', child: Text('✏️ Изменить')),
-                PopupMenuItem(value: 'cancel', child: Text('🗑️ Отменить бронь')),
+              itemBuilder: (_) => [
+                PopupMenuItem(value: 'edit', child: Text(context.l10n.editMenu)),
+                PopupMenuItem(value: 'cancel', child: Text(context.l10n.cancelMenu)),
               ],
             ),
           ],
@@ -158,11 +159,11 @@ class _EditSheetState extends State<_EditSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Изменить поездку', style: Theme.of(context).textTheme.titleLarge),
+          Text(context.l10n.editTrip, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
           OutlinedButton.icon(
             icon: const Icon(Icons.calendar_month),
-            label: Text(niceDate(_date)),
+            label: Text(localDate(context, _date)),
             onPressed: () async {
               final now = DateTime.now();
               final picked = await showDatePicker(
@@ -179,15 +180,15 @@ class _EditSheetState extends State<_EditSheet> {
             children: [
               IconButton.filledTonal(
                   onPressed: _people > 1 ? () => setState(() => _people--) : null, icon: const Icon(Icons.remove)),
-              Expanded(child: Center(child: Text(peopleLabel(_people)))),
+              Expanded(child: Center(child: Text(context.l10n.people(_people)))),
               IconButton.filledTonal(
                   onPressed: _people < 20 ? () => setState(() => _people++) : null, icon: const Icon(Icons.add)),
             ],
           ),
           const SizedBox(height: 12),
-          Text('Новая сумма: ${money(changed.total)}', textAlign: TextAlign.center),
+          Text(context.l10n.newTotal(money(changed.total)), textAlign: TextAlign.center),
           const SizedBox(height: 16),
-          FilledButton(onPressed: () => Navigator.pop(context, changed), child: const Text('Сохранить')),
+          FilledButton(onPressed: () => Navigator.pop(context, changed), child: Text(context.l10n.save)),
         ],
       ),
     );

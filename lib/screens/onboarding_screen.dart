@@ -6,6 +6,7 @@ import '../bloc/settings/settings_cubit.dart';
 import '../utils/app_theme.dart';
 import '../utils/constants.dart';
 import '../widgets/page_indicator.dart';
+import '../utils/l10n.dart';
 
 /// Слайд онбординга.
 class _Slide {
@@ -17,14 +18,14 @@ class _Slide {
   const _Slide(this.icon, this.color, this.title, this.text);
 }
 
-const _slides = [
-  _Slide(Icons.terrain_rounded, AppColors.sky, 'Открывайте Казахстан',
-      'Чарын, Кольсай, Бурабай, Туркестан — лучшие места страны в одном приложении.'),
-  _Slide(Icons.wb_sunny_rounded, AppColors.gold, 'Смотрите погоду',
-      'Прогноз на 7 дней для каждого места, чтобы выбрать идеальный день для поездки.'),
-  _Slide(Icons.luggage_rounded, AppColors.skyDark, 'Планируйте поездки',
-      'Сохраняйте маршруты, заметки и даты. Всё хранится в облаке и не потеряется.'),
-];
+/// Слайды на языке приложения.
+List<_Slide> _slidesOf(BuildContext context) => [
+      _Slide(Icons.terrain_rounded, AppColors.sky, context.l10n.onb1Title, context.l10n.onb1Text),
+      _Slide(Icons.star_rounded, AppColors.gold, context.l10n.onb2Title, context.l10n.onb2Text),
+      _Slide(Icons.luggage_rounded, AppColors.skyDark, context.l10n.onb3Title, context.l10n.onb3Text),
+    ];
+
+const _slideCount = 3;
 
 /// Онбординг: 3 слайда при первом запуске. После «Начать» больше не показывается.
 class OnboardingScreen extends StatefulWidget {
@@ -38,7 +39,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final _pageController = PageController();
   int _page = 0;
 
-  bool get _isLast => _page == _slides.length - 1;
+  bool get _isLast => _page == _slideCount - 1;
 
   Future<void> _finish() async {
     await context.read<SettingsCubit>().completeOnboarding();
@@ -68,24 +69,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           children: [
             Align(
               alignment: Alignment.centerRight,
-              child: TextButton(onPressed: _finish, child: const Text('Пропустить')),
+              child: TextButton(onPressed: _finish, child: Text(context.l10n.skip)),
             ),
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
-                itemCount: _slides.length,
+                itemCount: _slideCount,
                 onPageChanged: (i) => setState(() => _page = i),
-                itemBuilder: (context, i) => _SlideView(slide: _slides[i]),
+                itemBuilder: (context, i) => _SlideView(slide: _slidesOf(context)[i]),
               ),
             ),
-            PageIndicator(count: _slides.length, current: _page),
+            PageIndicator(count: _slideCount, current: _page),
             Padding(
               padding: const EdgeInsets.all(24),
               child: FilledButton(
                 onPressed: _next,
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
-                  child: Text(_isLast ? 'Начать' : 'Далее', key: ValueKey(_isLast)),
+                  child: Text(_isLast ? context.l10n.start : context.l10n.next, key: ValueKey(_isLast)),
                 ),
               ),
             ),

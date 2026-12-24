@@ -5,9 +5,10 @@ import '../bloc/auth/auth_cubit.dart';
 import '../bloc/auth/auth_state.dart';
 import '../bloc/settings/settings_cubit.dart';
 import '../bloc/settings/settings_state.dart';
+import '../utils/l10n.dart';
 
 /// Вкладка «Профиль»: данные пользователя, тема и выход.
-/// Редактирование профиля и язык добавим на следующих шагах.
+/// Язык приложения (kk/ru/en) тоже выбирается здесь.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -15,10 +16,10 @@ class ProfileScreen extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Выйти из аккаунта?'),
+        title: Text(context.l10n.logoutQuestion),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Отмена')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Выйти')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(context.l10n.logout)),
         ],
       ),
     );
@@ -31,10 +32,10 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = context.select((AuthCubit c) => c.state.user);
     final scheme = Theme.of(context).colorScheme;
-    final name = (user?.name.isNotEmpty ?? false) ? user!.name : 'Путешественник';
+    final name = (user?.name.isNotEmpty ?? false) ? user!.name : context.l10n.traveler;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Профиль')),
+      appBar: AppBar(title: Text(context.l10n.tabProfile)),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -66,17 +67,33 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 28),
-          Text('Тема оформления', style: Theme.of(context).textTheme.titleMedium),
+          Text(context.l10n.themeTitle, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 12),
           BlocBuilder<SettingsCubit, SettingsState>(
             builder: (context, state) => SegmentedButton<ThemeMode>(
-              segments: const [
-                ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode), label: Text('Светлая')),
-                ButtonSegment(value: ThemeMode.system, icon: Icon(Icons.phone_android), label: Text('Авто')),
-                ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode), label: Text('Тёмная')),
+              segments: [
+                ButtonSegment(value: ThemeMode.light, icon: const Icon(Icons.light_mode), label: Text(context.l10n.themeLight)),
+                ButtonSegment(value: ThemeMode.system, icon: const Icon(Icons.phone_android), label: Text(context.l10n.themeAuto)),
+                ButtonSegment(value: ThemeMode.dark, icon: const Icon(Icons.dark_mode), label: Text(context.l10n.themeDark)),
               ],
               selected: {state.themeMode},
               onSelectionChanged: (s) => context.read<SettingsCubit>().setThemeMode(s.first),
+            ),
+          ),
+          const SizedBox(height: 28),
+          // Язык приложения — сохраняется в SharedPreferences
+          Text(context.l10n.languageTitle, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 12),
+          BlocBuilder<SettingsCubit, SettingsState>(
+            buildWhen: (a, b) => a.locale != b.locale,
+            builder: (context, state) => SegmentedButton<String>(
+              segments: const [
+                ButtonSegment(value: 'kk', label: Text('🇰🇿 Қазақша')),
+                ButtonSegment(value: 'ru', label: Text('🇷🇺 Русский')),
+                ButtonSegment(value: 'en', label: Text('🇬🇧 English')),
+              ],
+              selected: {state.locale.languageCode},
+              onSelectionChanged: (s) => context.read<SettingsCubit>().setLocale(Locale(s.first)),
             ),
           ),
           const SizedBox(height: 32),
@@ -84,7 +101,7 @@ class ProfileScreen extends StatelessWidget {
             builder: (context, state) => OutlinedButton.icon(
               onPressed: () => _confirmSignOut(context),
               icon: const Icon(Icons.logout),
-              label: const Text('Выйти из аккаунта'),
+              label: Text(context.l10n.logoutButton),
               style: OutlinedButton.styleFrom(
                 foregroundColor: scheme.error,
                 minimumSize: const Size.fromHeight(52),

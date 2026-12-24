@@ -1,0 +1,199 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Сапар",
+  "tabPlaces": "Места",
+  "tabTrips": "Поездки",
+  "tabFavorites": "Избранное",
+  "tabProfile": "Профиль",
+  "logoutQuestion": "Выйти из аккаунта?",
+  "cancel": "Отмена",
+  "logout": "Выйти",
+  "traveler": "Путешественник",
+  "themeTitle": "Тема оформления",
+  "themeLight": "Светлая",
+  "themeAuto": "Авто",
+  "themeDark": "Тёмная",
+  "languageTitle": "Язык приложения",
+  "logoutButton": "Выйти из аккаунта",
+  "enterEmailToReset": "Введите email, чтобы восстановить пароль",
+  "welcomeBack": "С возвращением!",
+  "loginSubtitle": "Войдите, чтобы продолжить путешествие",
+  "forgotPassword": "Забыли пароль?",
+  "signIn": "Войти",
+  "noAccount": "Нет аккаунта?",
+  "signUp": "Зарегистрироваться",
+  "registration": "Регистрация",
+  "registerSubtitle": "Создайте аккаунт за минуту",
+  "nameLabel": "Имя",
+  "repeatPassword": "Повторите пароль",
+  "passwordsDontMatch": "Пароли не совпадают",
+  "createAccount": "Создать аккаунт",
+  "onb1Title": "Открывайте Казахстан",
+  "onb1Text": "Чарын, Кольсай, Бурабай, Туркестан — лучшие места страны в одном приложении.",
+  "onb2Title": "Выбирайте по отзывам",
+  "onb2Text": "Оценки и отзывы путешественников подскажут, куда стоит поехать.",
+  "onb3Title": "Бронируйте туры",
+  "onb3Text": "Туры с гидом из Алматы, Астаны и Шымкента на казахском, русском или английском.",
+  "skip": "Пропустить",
+  "start": "Начать",
+  "next": "Далее",
+  "splashSubtitle": "Қазақстан бойынша саяхат",
+  "noPhotosError": "{error}. Показаны места без фото",
+  "@noPhotosError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "popular": "Популярное",
+  "combos": "Комбо-туры · несколько мест за раз",
+  "allPlaces": "Все места · {count}",
+  "@allPlaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingFound": "Ничего не нашлось",
+  "nothingFoundHint": "Попробуйте другое название или категорию",
+  "goodMorning": "Қайырлы таң! ☀️",
+  "goodDay": "Қайырлы күн! 👋",
+  "goodEvening": "Қайырлы кеш! 🌙",
+  "whereToGo": "Куда поедем\nпо Казахстану?",
+  "searchHint": "Найти место или регион",
+  "all": "🇰🇿 Все",
+  "catNature": "Природа",
+  "catHistory": "История",
+  "catCity": "Города",
+  "placeNotFound": "Место не найдено",
+  "backToList": "Вернитесь к списку",
+  "bookTrip": "Забронировать поездку",
+  "region": "Регион",
+  "category": "Категория",
+  "aboutPlace": "О месте",
+  "wikiSource": "Описание и фото: Википедия",
+  "descriptionInRussian": "",
+  "toursAndPrices": "Туры и цены",
+  "pricesNote": "Цены из ближайшего филиала ({city}). Из других городов цена другая — она зависит от дороги. Питание, гид и транспорт включены.",
+  "@pricesNote": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "perPerson": "за чел.",
+  "tourExcursion": "Экскурсия с гидом",
+  "tourDay": "Тур на один день",
+  "tourTwoDays": "Тур на 2 дня",
+  "tourCombo": "Комбо-тур",
+  "wantToVisit": "Хочу посетить",
+  "emptyFavTitle": "Пока пусто",
+  "emptyFavText": "Нажмите на сердечко у места, и оно появится здесь",
+  "seePlaces": "Смотреть места",
+  "favHeader": "{count, plural, one{{count} место} few{{count} места} other{{count} мест}} в планах · свайп влево — убрать",
+  "@favHeader": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fromPrice": "от {price}",
+  "@fromPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "myTrips": "Мои поездки",
+  "noTrips": "Пока нет поездок",
+  "noTripsText": "Выберите место, забронируйте тур, и он появится здесь",
+  "choosePlace": "Выбрать место",
+  "people": "{count, plural, one{{count} человек} few{{count} человека} other{{count} человек}}",
+  "@people": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tripDateLine": "{date}, выезд в {time} · {people}",
+  "@tripDateLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "paid": "✅ Оплачено",
+  "guideCode": "Гид {guide} · код {code}",
+  "@guideCode": {
+    "placeholders": {
+      "guide": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelBookingQuestion": "Отменить бронь?",
+  "no": "Нет",
+  "cancelConfirm": "Отменить",
+  "editMenu": "✏️ Изменить",
+  "cancelMenu": "🗑️ Отменить бронь",
+  "editTrip": "Изменить поездку",
+  "newTotal": "Новая сумма: {sum}",
+  "@newTotal": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "save": "Сохранить",
+  "noRatings": "Пока нет оценок",
+  "ratingsCount": "{count, plural, one{{count} оценка} few{{count} оценки} other{{count} оценок}}",
+  "@ratingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviews": "Отзывы",
+  "leaveReview": "Оставить",
+  "noReviews": "Пока нет отзывов. Будьте первым, кто расскажет об этом месте!",
+  "deleteMyReview": "Удалить мой отзыв",
+  "yourReview": "Ваш отзыв",
+  "reviewHint": "Что понравилось? Что посоветуете?",
+  "sending": "Отправляем…",
+  "publish": "Опубликовать",
+  "popularBadge": "⭐ Популярное",
+  "addFavorite": "В избранное",
+  "removeFavorite": "Убрать из избранного",
+  "addedFavorite": "Добавлено в избранное ❤️",
+  "removedFavorite": "Убрано из избранного",
+  "comboBadge": "{days} дн. · {places} мест",
+  "@comboBadge": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "places": {
+        "type": "int"
+      }
+    }
+  },
+  "password": "Пароль"
+}
