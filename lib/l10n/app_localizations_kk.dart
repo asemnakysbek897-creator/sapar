@@ -357,4 +357,269 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get password => 'Құпиясөз';
+
+  @override
+  String get tripDate => 'Сапар күні';
+
+  @override
+  String get chooseDate => 'Сапар күнін таңдаңыз';
+
+  @override
+  String get noSeatsChooseOther => 'Бұл күнге орын жоқ, басқасын таңдаңыз';
+
+  @override
+  String get chooseGuide => 'Гидті таңдаңыз';
+
+  @override
+  String get booking => 'Брондау';
+
+  @override
+  String get whereFrom => 'Қайдан шығамыз';
+
+  @override
+  String meetingPoint(Object place) {
+    return '📍 Жиналу орны: $place';
+  }
+
+  @override
+  String onTheWay(Object time) {
+    return '🚌 Жолда: $time';
+  }
+
+  @override
+  String get tourFormat => 'Сапар форматы';
+
+  @override
+  String tooFar(Object from) {
+    return '$from алыс, 2 күндік турды таңдаңыз';
+  }
+
+  @override
+  String get dateAndSeats => 'Күні және бос орындар';
+
+  @override
+  String get otherDate => 'Күнтізбеден басқа күн';
+
+  @override
+  String selectedDate(Object date) {
+    return 'Таңдалды: $date';
+  }
+
+  @override
+  String get departureTime => 'Шығу уақыты';
+
+  @override
+  String get excursionLanguage => 'Экскурсия тілі';
+
+  @override
+  String get guide => 'Гид';
+
+  @override
+  String noGuideLang(Object city) {
+    return '$city филиалында бұл тілде гид жоқ';
+  }
+
+  @override
+  String guideExperience(Object years, Object langs) {
+    return 'Тәжірибесі $years жыл · $langs';
+  }
+
+  @override
+  String get guidesFictional =>
+      'Гидтердің есімдері ойдан алынған: қосымша оқу жобасы.';
+
+  @override
+  String get mealsIncluded => 'Тамақ · бағасына кіреді';
+
+  @override
+  String get whatAwaits => 'Сізді не күтіп тұр';
+
+  @override
+  String get timeApprox => 'Уақыт шамамен, жол мен ауа райына байланысты.';
+
+  @override
+  String get howMany => 'Неше адам';
+
+  @override
+  String pricePerPersonShort(Object price) {
+    return '$price / адам';
+  }
+
+  @override
+  String get quantity => 'Саны';
+
+  @override
+  String get includedItems => 'Тамақ, гид, көлік';
+
+  @override
+  String get included => 'кіреді';
+
+  @override
+  String get total => 'Барлығы';
+
+  @override
+  String get pricesDemo => 'Бағалар шартты, қосымша оқу жобасы.';
+
+  @override
+  String goToPayment(Object sum) {
+    return 'Төлемге өту · $sum';
+  }
+
+  @override
+  String get bookingLost => 'Бронь табылмады';
+
+  @override
+  String get bookingLostText => 'Артқа оралып, сапарды қайта таңдаңыз';
+
+  @override
+  String get paymentFailed => 'Төлем өтпеді';
+
+  @override
+  String get payment => 'Төлем';
+
+  @override
+  String get demoPaymentNote =>
+      'Демо-төлем: ақша шешілмейді, карта нөмірі ешқайда жіберілмейді. Тест картасы: 4242 4242 4242 4242, кез келген болашақ мерзім және кез келген CVV.';
+
+  @override
+  String get cardNumber => 'Карта нөмірі';
+
+  @override
+  String get cardHolder => 'Картадағы аты';
+
+  @override
+  String get expiryHint => 'АА/ЖЖ';
+
+  @override
+  String get bankChecking => 'Банк төлемді тексеруде…';
+
+  @override
+  String payAmount(Object sum) {
+    return '$sum төлеу';
+  }
+
+  @override
+  String get cardHolderPlaceholder => 'АТЫ-ЖӨНІ';
+
+  @override
+  String get paymentConfirmed => 'Төлем расталды!';
+
+  @override
+  String get savedToTrips => 'Бронь «Менің сапарларым» бөліміне сақталды';
+
+  @override
+  String get bookingCode => 'Бронь коды';
+
+  @override
+  String paidWithCard(Object sum, Object last4) {
+    return '$sum · карта •••• $last4';
+  }
+
+  @override
+  String guideName(Object name) {
+    return 'Гид: $name';
+  }
+
+  @override
+  String get toPlaces => 'Орындарға';
+
+  @override
+  String get tourNotFound => 'Тур табылмады';
+
+  @override
+  String comboSubtitle(Object days, Object places, Object from) {
+    return '$days күн · $places орын · бастау: $from';
+  }
+
+  @override
+  String get mealsIncludedShort => 'Тамақ · кіреді';
+
+  @override
+  String get pricePerPersonTitle => 'Бір адамның бағасы';
+
+  @override
+  String ifInCity(Object city) {
+    return 'Егер сіз $city қаласында болсаңыз';
+  }
+
+  @override
+  String get noTravelToStart => 'Бастауға жол жүрмейсіз';
+
+  @override
+  String get plusTrain => '+ барып-қайту пойызы';
+
+  @override
+  String get comboIncludedNote =>
+      'Қонақүй, автобус, гид және тамақ кіреді. Бағалар шартты, қосымша оқу жобасы.';
+
+  @override
+  String bookFrom(Object price) {
+    return 'Брондау · $price бастап';
+  }
+
+  @override
+  String get chooseStartDate => 'Тур басталатын күнді таңдаңыз';
+
+  @override
+  String get noSeats => 'Бұл күнге орын жоқ';
+
+  @override
+  String comboInfo(Object days, Object places) {
+    return '$days күн · $places орын · қонақүй мен тамақ кіреді';
+  }
+
+  @override
+  String get whereAreYouFrom => 'Қайдансыз';
+
+  @override
+  String trainIncluded(Object from, Object city, Object price) {
+    return '🚆 $from $city қаласына барып-қайту пойызы кіреді (+$price). Вокзалда қарсы аламыз.';
+  }
+
+  @override
+  String tourDates(Object start, Object end) {
+    return 'Тур: $start — $end';
+  }
+
+  @override
+  String get startDateAndSeats => 'Басталу күні және бос орындар';
+
+  @override
+  String totalFor(Object people) {
+    return '$people үшін барлығы';
+  }
+
+  @override
+  String get noSeatsLeft => 'Орын жоқ 😔';
+
+  @override
+  String seatsFree(Object left, Object total) {
+    return 'Топтағы $total орынның $left бос';
+  }
+
+  @override
+  String seatsShort(Object n) {
+    return '$n орын';
+  }
+
+  @override
+  String get none => 'жоқ';
+
+  @override
+  String get open => 'Ашу';
+
+  @override
+  String get notifications => 'Хабарламалар';
+
+  @override
+  String get notifOn => 'Қосулы: акциялар мен жаңа турлар осында келеді';
+
+  @override
+  String get notifOff => 'Өшірулі немесе бұл құрылғыда қолжетімсіз';
+
+  @override
+  String get copyToken => 'Токенді көшіру';
+
+  @override
+  String get tokenCopied => 'Токен көшірілді';
 }

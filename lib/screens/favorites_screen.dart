@@ -99,8 +99,8 @@ class _FavoriteTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(place.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-                    Text('${place.category.emoji} ${place.region}', style: TextStyle(color: scheme.outline)),
+                    Text(place.title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                    Text('${place.category.emoji} ${regionName(context, place.region)}', style: TextStyle(color: scheme.outline)),
                     const SizedBox(height: 6),
                     Text('${context.l10n.fromPrice(money(Branch.minPrice(place)))} · ${cityName(context, Branch.nearest(place))}',
                         style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700)),

@@ -174,5 +174,11 @@
   "noSeatsLeft": "No seats 😔",
   "seatsFree": "{left} of {total} seats free in the group",
   "seatsShort": "{n} seats",
-  "none": "none"
+  "none": "none",
+  "open": "Open",
+  "notifications": "Notifications",
+  "notifOn": "On: deals and new tours will arrive here",
+  "notifOff": "Off or unavailable on this device",
+  "copyToken": "Copy token",
+  "tokenCopied": "Token copied"
 }

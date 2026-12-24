@@ -24,7 +24,8 @@ class PlaceDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final place = initial ?? sl<PlacesRepository>().byId(placeId);
+    // Сначала свежая версия из репозитория: после смены языка там новое название и описание
+    final place = sl<PlacesRepository>().byId(placeId) ?? initial;
     if (place == null) {
       return Scaffold(
         appBar: AppBar(),
@@ -55,7 +56,7 @@ class PlaceDetailsScreen extends StatelessWidget {
               Padding(padding: const EdgeInsets.only(right: 8), child: FavoriteButton(placeId: place.id)),
             ],
             flexibleSpace: FlexibleSpaceBar(
-              title: Text(place.name, style: const TextStyle(fontWeight: FontWeight.w800)),
+              title: Text(place.title, style: const TextStyle(fontWeight: FontWeight.w800)),
               background: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -83,7 +84,7 @@ class PlaceDetailsScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: _InfoTile(icon: Icons.place, title: context.l10n.region, value: place.region)),
+                        Expanded(child: _InfoTile(icon: Icons.place, title: context.l10n.region, value: regionName(context, place.region))),
                         const SizedBox(width: 12),
                         Expanded(
                           child: _InfoTile(
@@ -97,7 +98,7 @@ class PlaceDetailsScreen extends StatelessWidget {
                     const SizedBox(height: 24),
                     Text(context.l10n.aboutPlace, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
                     const SizedBox(height: 10),
-                    if (context.lang != 'ru')
+                    if (context.lang != 'ru' && place.extractLang == 'ru')
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6),
                         child: Text('🌐 ${context.l10n.descriptionInRussian}',

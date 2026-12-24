@@ -23,6 +23,10 @@ class Place extends Equatable {
   final PlaceCategory category;
   final String? extract;
   final String? imageUrl;
+  /// Название на языке приложения (из Википедии kk/en); null — русское [name].
+  final String? localName;
+  /// На каком языке пришло описание [extract]: ru, kk или en.
+  final String extractLang;
 
   const Place({
     required this.id,
@@ -33,12 +37,17 @@ class Place extends Equatable {
     required this.category,
     this.extract,
     this.imageUrl,
+    this.localName,
+    this.extractLang = 'ru',
   });
+
+  /// Название для экрана: на языке приложения, если нашлось.
+  String get title => localName ?? name;
 
   /// Описание для экрана места: из Википедии, а если его нет — короткое своё.
   String get description => (extract != null && extract!.trim().isNotEmpty) ? extract!.trim() : short;
 
-  Place copyWith({String? extract, String? imageUrl}) => Place(
+  Place copyWith({String? extract, String? imageUrl, String? localName, String? extractLang}) => Place(
         id: id,
         name: name,
         wikiTitle: wikiTitle,
@@ -47,8 +56,10 @@ class Place extends Equatable {
         category: category,
         extract: extract ?? this.extract,
         imageUrl: imageUrl ?? this.imageUrl,
+        localName: localName ?? this.localName,
+        extractLang: extractLang ?? this.extractLang,
       );
 
   @override
-  List<Object?> get props => [id, extract, imageUrl];
+  List<Object?> get props => [id, extract, imageUrl, localName, extractLang];
 }

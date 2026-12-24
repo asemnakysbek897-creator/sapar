@@ -104,7 +104,7 @@ class ComboScreen extends StatelessWidget {
                                                     padding: const EdgeInsets.all(6),
                                                     child: Align(
                                                       alignment: Alignment.bottomLeft,
-                                                      child: Text(p.name,
+                                                      child: Text(p.title,
                                                           maxLines: 2,
                                                           style: const TextStyle(
                                                               color: Colors.white,

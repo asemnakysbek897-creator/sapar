@@ -7,12 +7,17 @@ import 'bloc/auth/auth_cubit.dart';
 import 'bloc/settings/settings_cubit.dart';
 import 'bloc/settings/settings_state.dart';
 import 'l10n/app_localizations.dart';
+import 'services/push_service.dart';
 import 'utils/app_theme.dart';
 import 'utils/service_locator.dart';
+import 'widgets/push_listener.dart';
 
 /// Корневой виджет. Cubit-ы доступны всему приложению через MultiBlocProvider.
 class SaparApp extends StatelessWidget {
   const SaparApp({super.key});
+
+  /// Через этот ключ показываем push-уведомления поверх любого экрана.
+  static final messengerKey = GlobalKey<ScaffoldMessengerState>();
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +39,13 @@ class SaparApp extends StatelessWidget {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
+          scaffoldMessengerKey: messengerKey,
+          builder: (context, child) => PushListener(
+            push: sl<PushService>(),
+            router: sl<GoRouter>(),
+            messengerKey: messengerKey,
+            child: child ?? const SizedBox.shrink(),
+          ),
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,

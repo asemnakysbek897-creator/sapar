@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../bloc/auth/auth_cubit.dart';
 import '../bloc/auth/auth_state.dart';
 import '../bloc/settings/settings_cubit.dart';
 import '../bloc/settings/settings_state.dart';
+import '../services/push_service.dart';
 import '../utils/l10n.dart';
+import '../utils/service_locator.dart';
 
 /// Вкладка «Профиль»: данные пользователя, тема и выход.
 /// Язык приложения (kk/ru/en) тоже выбирается здесь.
@@ -96,6 +99,32 @@ class ProfileScreen extends StatelessWidget {
               onSelectionChanged: (s) => context.read<SettingsCubit>().setLocale(Locale(s.first)),
             ),
           ),
+          const SizedBox(height: 20),
+          // Push-уведомления: статус и токен для тестовой отправки из Firebase Console
+          Builder(builder: (context) {
+            final push = sl<PushService>();
+            return Card(
+              child: ListTile(
+                leading: Icon(push.enabled ? Icons.notifications_active : Icons.notifications_off,
+                    color: push.enabled ? scheme.primary : scheme.outline),
+                title: Text(context.l10n.notifications),
+                subtitle: Text(push.enabled ? context.l10n.notifOn : context.l10n.notifOff),
+                trailing: push.token == null
+                    ? null
+                    : IconButton(
+                        tooltip: context.l10n.copyToken,
+                        icon: const Icon(Icons.copy),
+                        onPressed: () async {
+                          await Clipboard.setData(ClipboardData(text: push.token!));
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(SnackBar(content: Text(context.l10n.tokenCopied)));
+                          }
+                        },
+                      ),
+              ),
+            );
+          }),
           const SizedBox(height: 32),
           BlocBuilder<AuthCubit, AuthState>(
             builder: (context, state) => OutlinedButton.icon(

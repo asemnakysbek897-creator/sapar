@@ -741,6 +741,450 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Пароль'**
   String get password;
+
+  /// No description provided for @tripDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата поездки'**
+  String get tripDate;
+
+  /// No description provided for @chooseDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите дату поездки'**
+  String get chooseDate;
+
+  /// No description provided for @noSeatsChooseOther.
+  ///
+  /// In ru, this message translates to:
+  /// **'На эту дату мест нет, выберите другую'**
+  String get noSeatsChooseOther;
+
+  /// No description provided for @chooseGuide.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите гида'**
+  String get chooseGuide;
+
+  /// No description provided for @booking.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бронирование'**
+  String get booking;
+
+  /// No description provided for @whereFrom.
+  ///
+  /// In ru, this message translates to:
+  /// **'Откуда едем'**
+  String get whereFrom;
+
+  /// No description provided for @meetingPoint.
+  ///
+  /// In ru, this message translates to:
+  /// **'📍 Сбор: {place}'**
+  String meetingPoint(Object place);
+
+  /// No description provided for @onTheWay.
+  ///
+  /// In ru, this message translates to:
+  /// **'🚌 В пути до места: {time}'**
+  String onTheWay(Object time);
+
+  /// No description provided for @tourFormat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Формат поездки'**
+  String get tourFormat;
+
+  /// No description provided for @tooFar.
+  ///
+  /// In ru, this message translates to:
+  /// **'Далеко {from}, выберите тур на 2 дня'**
+  String tooFar(Object from);
+
+  /// No description provided for @dateAndSeats.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата и свободные места'**
+  String get dateAndSeats;
+
+  /// No description provided for @otherDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другая дата в календаре'**
+  String get otherDate;
+
+  /// No description provided for @selectedDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрано: {date}'**
+  String selectedDate(Object date);
+
+  /// No description provided for @departureTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время выезда'**
+  String get departureTime;
+
+  /// No description provided for @excursionLanguage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Язык экскурсии'**
+  String get excursionLanguage;
+
+  /// No description provided for @guide.
+  ///
+  /// In ru, this message translates to:
+  /// **'Гид'**
+  String get guide;
+
+  /// No description provided for @noGuideLang.
+  ///
+  /// In ru, this message translates to:
+  /// **'В филиале {city} нет гида на этом языке'**
+  String noGuideLang(Object city);
+
+  /// No description provided for @guideExperience.
+  ///
+  /// In ru, this message translates to:
+  /// **'Опыт {years} лет · {langs}'**
+  String guideExperience(Object years, Object langs);
+
+  /// No description provided for @guidesFictional.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имена гидов вымышленные: приложение учебное.'**
+  String get guidesFictional;
+
+  /// No description provided for @mealsIncluded.
+  ///
+  /// In ru, this message translates to:
+  /// **'Питание · включено в цену'**
+  String get mealsIncluded;
+
+  /// No description provided for @whatAwaits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что вас ждёт'**
+  String get whatAwaits;
+
+  /// No description provided for @timeApprox.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время примерное, зависит от дороги и погоды.'**
+  String get timeApprox;
+
+  /// No description provided for @howMany.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сколько человек'**
+  String get howMany;
+
+  /// No description provided for @pricePerPersonShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'{price} / чел.'**
+  String pricePerPersonShort(Object price);
+
+  /// No description provided for @quantity.
+  ///
+  /// In ru, this message translates to:
+  /// **'Количество'**
+  String get quantity;
+
+  /// No description provided for @includedItems.
+  ///
+  /// In ru, this message translates to:
+  /// **'Питание, гид, транспорт'**
+  String get includedItems;
+
+  /// No description provided for @included.
+  ///
+  /// In ru, this message translates to:
+  /// **'включено'**
+  String get included;
+
+  /// No description provided for @total.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итого'**
+  String get total;
+
+  /// No description provided for @pricesDemo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цены условные, приложение учебное.'**
+  String get pricesDemo;
+
+  /// No description provided for @goToPayment.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перейти к оплате · {sum}'**
+  String goToPayment(Object sum);
+
+  /// No description provided for @bookingLost.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бронь потерялась'**
+  String get bookingLost;
+
+  /// No description provided for @bookingLostText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вернитесь и выберите поездку снова'**
+  String get bookingLostText;
+
+  /// No description provided for @paymentFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата не прошла'**
+  String get paymentFailed;
+
+  /// No description provided for @payment.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата'**
+  String get payment;
+
+  /// No description provided for @demoPaymentNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Демо-оплата: деньги не списываются, номер карты никуда не отправляется. Тестовая карта: 4242 4242 4242 4242, любой будущий срок и любой CVV.'**
+  String get demoPaymentNote;
+
+  /// No description provided for @cardNumber.
+  ///
+  /// In ru, this message translates to:
+  /// **'Номер карты'**
+  String get cardNumber;
+
+  /// No description provided for @cardHolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя на карте'**
+  String get cardHolder;
+
+  /// No description provided for @expiryHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'ММ/ГГ'**
+  String get expiryHint;
+
+  /// No description provided for @bankChecking.
+  ///
+  /// In ru, this message translates to:
+  /// **'Банк проверяет оплату…'**
+  String get bankChecking;
+
+  /// No description provided for @payAmount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплатить {sum}'**
+  String payAmount(Object sum);
+
+  /// No description provided for @cardHolderPlaceholder.
+  ///
+  /// In ru, this message translates to:
+  /// **'ИМЯ ФАМИЛИЯ'**
+  String get cardHolderPlaceholder;
+
+  /// No description provided for @paymentConfirmed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата подтверждена!'**
+  String get paymentConfirmed;
+
+  /// No description provided for @savedToTrips.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бронь сохранена в «Мои поездки»'**
+  String get savedToTrips;
+
+  /// No description provided for @bookingCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код брони'**
+  String get bookingCode;
+
+  /// No description provided for @paidWithCard.
+  ///
+  /// In ru, this message translates to:
+  /// **'{sum} · карта •••• {last4}'**
+  String paidWithCard(Object sum, Object last4);
+
+  /// No description provided for @guideName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Гид: {name}'**
+  String guideName(Object name);
+
+  /// No description provided for @toPlaces.
+  ///
+  /// In ru, this message translates to:
+  /// **'К местам'**
+  String get toPlaces;
+
+  /// No description provided for @tourNotFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тур не найден'**
+  String get tourNotFound;
+
+  /// No description provided for @comboSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'{days} дня · {places} мест · старт {from}'**
+  String comboSubtitle(Object days, Object places, Object from);
+
+  /// No description provided for @mealsIncludedShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Питание · включено'**
+  String get mealsIncludedShort;
+
+  /// No description provided for @pricePerPersonTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цена за человека'**
+  String get pricePerPersonTitle;
+
+  /// No description provided for @ifInCity.
+  ///
+  /// In ru, this message translates to:
+  /// **'Если вы в городе {city}'**
+  String ifInCity(Object city);
+
+  /// No description provided for @noTravelToStart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без дороги до старта'**
+  String get noTravelToStart;
+
+  /// No description provided for @plusTrain.
+  ///
+  /// In ru, this message translates to:
+  /// **'+ поезд туда и обратно'**
+  String get plusTrain;
+
+  /// No description provided for @comboIncludedNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Гостиницы, автобус, гид и питание включены. Цены условные, приложение учебное.'**
+  String get comboIncludedNote;
+
+  /// No description provided for @bookFrom.
+  ///
+  /// In ru, this message translates to:
+  /// **'Забронировать · от {price}'**
+  String bookFrom(Object price);
+
+  /// No description provided for @chooseStartDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите дату начала тура'**
+  String get chooseStartDate;
+
+  /// No description provided for @noSeats.
+  ///
+  /// In ru, this message translates to:
+  /// **'На эту дату мест нет'**
+  String get noSeats;
+
+  /// No description provided for @comboInfo.
+  ///
+  /// In ru, this message translates to:
+  /// **'{days} дня · {places} мест · гостиницы и питание включены'**
+  String comboInfo(Object days, Object places);
+
+  /// No description provided for @whereAreYouFrom.
+  ///
+  /// In ru, this message translates to:
+  /// **'Откуда вы'**
+  String get whereAreYouFrom;
+
+  /// No description provided for @trainIncluded.
+  ///
+  /// In ru, this message translates to:
+  /// **'🚆 Поезд {from} в {city} и обратно включён (+{price}). Встретим на вокзале.'**
+  String trainIncluded(Object from, Object city, Object price);
+
+  /// No description provided for @tourDates.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тур: {start} — {end}'**
+  String tourDates(Object start, Object end);
+
+  /// No description provided for @startDateAndSeats.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата начала и свободные места'**
+  String get startDateAndSeats;
+
+  /// No description provided for @totalFor.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итого за {people}'**
+  String totalFor(Object people);
+
+  /// No description provided for @noSeatsLeft.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мест нет 😔'**
+  String get noSeatsLeft;
+
+  /// No description provided for @seatsFree.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свободно {left} из {total} мест в группе'**
+  String seatsFree(Object left, Object total);
+
+  /// No description provided for @seatsShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'{n} мест'**
+  String seatsShort(Object n);
+
+  /// No description provided for @none.
+  ///
+  /// In ru, this message translates to:
+  /// **'нет'**
+  String get none;
+
+  /// No description provided for @open.
+  ///
+  /// In ru, this message translates to:
+  /// **'Открыть'**
+  String get open;
+
+  /// No description provided for @notifications.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомления'**
+  String get notifications;
+
+  /// No description provided for @notifOn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включены: акции и новые туры придут сюда'**
+  String get notifOn;
+
+  /// No description provided for @notifOff.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выключены или недоступны на этом устройстве'**
+  String get notifOff;
+
+  /// No description provided for @copyToken.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скопировать токен'**
+  String get copyToken;
+
+  /// No description provided for @tokenCopied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Токен скопирован'**
+  String get tokenCopied;
 }
 
 class _AppLocalizationsDelegate

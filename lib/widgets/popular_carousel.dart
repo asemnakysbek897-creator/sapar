@@ -118,10 +118,10 @@ class _PopularCard extends StatelessWidget {
                   children: [
                     Text(context.l10n.popularBadge, style: TextStyle(color: Colors.amber.shade300, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 4),
-                    Text(place.name,
+                    Text(place.title,
                         maxLines: 2,
                         style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900)),
-                    Text(place.region, style: const TextStyle(color: Colors.white70)),
+                    Text(regionName(context, place.region), style: const TextStyle(color: Colors.white70)),
                   ],
                 ),
               ),

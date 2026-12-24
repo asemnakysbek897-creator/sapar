@@ -66,14 +66,14 @@ class PlaceCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(place.name,
+                      Text(place.title,
                           style: theme.textTheme.titleLarge
                               ?.copyWith(color: Colors.white, fontWeight: FontWeight.w800)),
                       Row(
                         children: [
                           const Icon(Icons.place, size: 16, color: Colors.white70),
                           const SizedBox(width: 4),
-                          Text(place.region, style: const TextStyle(color: Colors.white70)),
+                          Text(regionName(context, place.region), style: const TextStyle(color: Colors.white70)),
                         ],
                       ),
                     ],

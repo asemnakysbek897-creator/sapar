@@ -25,7 +25,7 @@ class PlacesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
-      value: sl<PlacesCubit>()..load(),
+      value: sl<PlacesCubit>()..load(lang: context.lang),
       child: const _PlacesView(),
     );
   }

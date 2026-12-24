@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,6 +21,7 @@ import '../services/booking_service.dart';
 import '../services/favorites_service.dart';
 import '../services/review_service.dart';
 import '../services/preferences_service.dart';
+import '../services/push_service.dart';
 import '../services/wiki_api.dart';
 import 'constants.dart';
 import 'app_router.dart';
@@ -51,7 +53,7 @@ Future<void> setupDependencies() async {
         headers: {'User-Agent': kUserAgent},
       )));
   sl.registerLazySingleton<WikiApi>(() => WikiApi(sl()));
-  sl.registerLazySingleton<PlacesRepository>(() => PlacesRepository(sl()));
+  sl.registerLazySingleton<PlacesRepository>(() => PlacesRepository(sl(), sl()));
   sl.registerLazySingleton<PlacesCubit>(() => PlacesCubit(sl(), sl()));
 
   // Бронирования в Firestore. Cubit-ы factory: новый на каждый экран
@@ -66,6 +68,10 @@ Future<void> setupDependencies() async {
   sl.registerLazySingleton<FavoritesCubit>(() => FavoritesCubit(sl()));
   sl.registerFactory<TripsCubit>(() => TripsCubit(sl()));
   sl.registerFactory<PaymentCubit>(() => PaymentCubit(sl()));
+
+  // Push-уведомления (Firebase Cloud Messaging)
+  sl.registerLazySingleton<PushService>(
+      () => PushService(FirebaseMessaging.instance, FirebaseFirestore.instance, FirebaseAuth.instance));
 
   // Навигация зависит от авторизации
   sl.registerLazySingleton<GoRouter>(() => createRouter(sl()));

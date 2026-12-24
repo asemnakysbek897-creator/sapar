@@ -273,7 +273,7 @@ class _PaymentSuccess extends StatelessWidget {
                       const Divider(height: 24),
                       Text('${booking.placeName} · ${booking.tour.title}', textAlign: TextAlign.center),
                       Text(context.l10n.tripDateLine(localDate(context, booking.date), booking.time, context.l10n.people(booking.people))),
-                      Text(context.l10n.paidWithCard(money(booking.total), booking.cardLast4)),
+                      Text(context.l10n.paidWithCard(money(booking.total), booking.cardLast4 ?? '••••')),
                       const SizedBox(height: 8),
                       Text(context.l10n.meetingPoint('${cityName(context, booking.branch)}, ${booking.branch.meetingPoint}'), textAlign: TextAlign.center),
                       Text('${booking.language.flag} ${context.l10n.guideName(booking.guideName)}'),

@@ -175,7 +175,7 @@ class _BookingScreenState extends State<BookingScreen> {
                   left: 14,
                   bottom: 12,
                   right: 14,
-                  child: Text(widget.place.name,
+                  child: Text(widget.place.title,
                       style: const TextStyle(
                           color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900, shadows: [Shadow(blurRadius: 8)])),
                 ),

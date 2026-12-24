@@ -28,7 +28,7 @@ class PlacesState extends Equatable {
     final q = query.trim().toLowerCase();
     return all
         .where((p) => category == null || p.category == category)
-        .where((p) => q.isEmpty || p.name.toLowerCase().contains(q) || p.region.toLowerCase().contains(q))
+        .where((p) => q.isEmpty || p.name.toLowerCase().contains(q) || p.title.toLowerCase().contains(q) || p.region.toLowerCase().contains(q))
         .toList();
   }
 

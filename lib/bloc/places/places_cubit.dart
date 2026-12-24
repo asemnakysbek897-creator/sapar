@@ -15,6 +15,7 @@ class PlacesCubit extends Cubit<PlacesState> {
   final ReviewService _reviews;
   StreamSubscription<Map<String, PlaceRating>>? _ratingsSub;
   bool _busy = false;
+  String _lang = 'ru';
 
   PlacesCubit(this._repository, this._reviews) : super(const PlacesState()) {
     // Звёзды на карточках обновляются сами, когда кто-то оставил отзыв
@@ -30,11 +31,14 @@ class PlacesCubit extends Cubit<PlacesState> {
     return super.close();
   }
 
-  Future<void> load({bool force = false}) async {
-    if (_busy || (!force && state.status == PlacesStatus.success)) return;
+  /// [lang] — язык приложения: при смене языка места загружаются заново.
+  Future<void> load({bool force = false, String? lang}) async {
+    final langChanged = lang != null && lang != _lang;
+    if (_busy || (!force && !langChanged && state.status == PlacesStatus.success)) return;
     _busy = true;
+    if (lang != null) _lang = lang;
     if (state.all.isEmpty) emit(state.copyWith(status: PlacesStatus.loading));
-    final result = await _repository.fetchPlaces();
+    final result = await _repository.fetchPlaces(lang: _lang);
     switch (result) {
       case Ok(:final data):
         emit(state.copyWith(status: PlacesStatus.success, all: data));

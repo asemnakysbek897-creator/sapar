@@ -45,13 +45,25 @@ WikiPage _$WikiPageFromJson(Map<String, dynamic> json) => WikiPage(
   thumbnail: json['thumbnail'] == null
       ? null
       : WikiImage.fromJson(json['thumbnail'] as Map<String, dynamic>),
+  langlinks:
+      (json['langlinks'] as List<dynamic>?)
+          ?.map((e) => WikiLangLink.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      [],
 );
 
 Map<String, dynamic> _$WikiPageToJson(WikiPage instance) => <String, dynamic>{
   'title': instance.title,
   'extract': instance.extract,
   'thumbnail': instance.thumbnail,
+  'langlinks': instance.langlinks,
 };
+
+WikiLangLink _$WikiLangLinkFromJson(Map<String, dynamic> json) =>
+    WikiLangLink(lang: json['lang'] as String, title: json['title'] as String);
+
+Map<String, dynamic> _$WikiLangLinkToJson(WikiLangLink instance) =>
+    <String, dynamic>{'lang': instance.lang, 'title': instance.title};
 
 WikiRename _$WikiRenameFromJson(Map<String, dynamic> json) =>
     WikiRename(from: json['from'] as String, to: json['to'] as String);

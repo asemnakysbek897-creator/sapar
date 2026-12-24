@@ -35,11 +35,26 @@ class WikiPage {
   @JsonKey(defaultValue: '')
   final String extract;
   final WikiImage? thumbnail;
+  /// Ссылки на эту же статью в Википедии на других языках (kk, en).
+  @JsonKey(defaultValue: <WikiLangLink>[])
+  final List<WikiLangLink> langlinks;
 
-  WikiPage({required this.title, required this.extract, this.thumbnail});
+  WikiPage({required this.title, required this.extract, this.thumbnail, this.langlinks = const []});
 
   factory WikiPage.fromJson(Map<String, dynamic> json) => _$WikiPageFromJson(json);
   Map<String, dynamic> toJson() => _$WikiPageToJson(this);
+}
+
+/// Статья на другом языке: {lang: kk, title: Балқаш}.
+@JsonSerializable()
+class WikiLangLink {
+  final String lang;
+  final String title;
+
+  WikiLangLink({required this.lang, required this.title});
+
+  factory WikiLangLink.fromJson(Map<String, dynamic> json) => _$WikiLangLinkFromJson(json);
+  Map<String, dynamic> toJson() => _$WikiLangLinkToJson(this);
 }
 
 /// Переименование заголовка: from → to (нормализация или редирект).

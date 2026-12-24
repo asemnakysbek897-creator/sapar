@@ -374,4 +374,270 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get password => 'Password';
+
+  @override
+  String get tripDate => 'Trip date';
+
+  @override
+  String get chooseDate => 'Choose a trip date';
+
+  @override
+  String get noSeatsChooseOther => 'No seats on this date, choose another';
+
+  @override
+  String get chooseGuide => 'Choose a guide';
+
+  @override
+  String get booking => 'Booking';
+
+  @override
+  String get whereFrom => 'Departure city';
+
+  @override
+  String meetingPoint(Object place) {
+    return '📍 Meeting point: $place';
+  }
+
+  @override
+  String onTheWay(Object time) {
+    return '🚌 Travel time: $time';
+  }
+
+  @override
+  String get tourFormat => 'Trip format';
+
+  @override
+  String tooFar(Object from) {
+    return 'Too far $from, choose the 2-day tour';
+  }
+
+  @override
+  String get dateAndSeats => 'Date and free seats';
+
+  @override
+  String get otherDate => 'Pick another date';
+
+  @override
+  String selectedDate(Object date) {
+    return 'Selected: $date';
+  }
+
+  @override
+  String get departureTime => 'Departure time';
+
+  @override
+  String get excursionLanguage => 'Tour language';
+
+  @override
+  String get guide => 'Guide';
+
+  @override
+  String noGuideLang(Object city) {
+    return 'No guide speaks this language in $city';
+  }
+
+  @override
+  String guideExperience(Object years, Object langs) {
+    return '$years years of experience · $langs';
+  }
+
+  @override
+  String get guidesFictional =>
+      'Guide names are fictional: this is a study app.';
+
+  @override
+  String get mealsIncluded => 'Meals · included in the price';
+
+  @override
+  String get whatAwaits => 'What awaits you';
+
+  @override
+  String get timeApprox =>
+      'Times are approximate and depend on roads and weather.';
+
+  @override
+  String get howMany => 'How many people';
+
+  @override
+  String pricePerPersonShort(Object price) {
+    return '$price / person';
+  }
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String get includedItems => 'Meals, guide, transport';
+
+  @override
+  String get included => 'included';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get pricesDemo => 'Prices are illustrative: this is a study app.';
+
+  @override
+  String goToPayment(Object sum) {
+    return 'Go to payment · $sum';
+  }
+
+  @override
+  String get bookingLost => 'Booking not found';
+
+  @override
+  String get bookingLostText => 'Go back and choose the trip again';
+
+  @override
+  String get paymentFailed => 'Payment failed';
+
+  @override
+  String get payment => 'Payment';
+
+  @override
+  String get demoPaymentNote =>
+      'Demo payment: no money is charged and the card number is not sent anywhere. Test card: 4242 4242 4242 4242, any future date and any CVV.';
+
+  @override
+  String get cardNumber => 'Card number';
+
+  @override
+  String get cardHolder => 'Name on card';
+
+  @override
+  String get expiryHint => 'MM/YY';
+
+  @override
+  String get bankChecking => 'The bank is checking the payment…';
+
+  @override
+  String payAmount(Object sum) {
+    return 'Pay $sum';
+  }
+
+  @override
+  String get cardHolderPlaceholder => 'NAME SURNAME';
+
+  @override
+  String get paymentConfirmed => 'Payment confirmed!';
+
+  @override
+  String get savedToTrips => 'The booking is saved in “My trips”';
+
+  @override
+  String get bookingCode => 'Booking code';
+
+  @override
+  String paidWithCard(Object sum, Object last4) {
+    return '$sum · card •••• $last4';
+  }
+
+  @override
+  String guideName(Object name) {
+    return 'Guide: $name';
+  }
+
+  @override
+  String get toPlaces => 'To places';
+
+  @override
+  String get tourNotFound => 'Tour not found';
+
+  @override
+  String comboSubtitle(Object days, Object places, Object from) {
+    return '$days days · $places places · start $from';
+  }
+
+  @override
+  String get mealsIncludedShort => 'Meals · included';
+
+  @override
+  String get pricePerPersonTitle => 'Price per person';
+
+  @override
+  String ifInCity(Object city) {
+    return 'If you are in $city';
+  }
+
+  @override
+  String get noTravelToStart => 'No travel to the start';
+
+  @override
+  String get plusTrain => '+ round-trip train';
+
+  @override
+  String get comboIncludedNote =>
+      'Hotels, bus, guide and meals included. Prices are illustrative: this is a study app.';
+
+  @override
+  String bookFrom(Object price) {
+    return 'Book · from $price';
+  }
+
+  @override
+  String get chooseStartDate => 'Choose the tour start date';
+
+  @override
+  String get noSeats => 'No seats on this date';
+
+  @override
+  String comboInfo(Object days, Object places) {
+    return '$days days · $places places · hotels and meals included';
+  }
+
+  @override
+  String get whereAreYouFrom => 'Where are you from';
+
+  @override
+  String trainIncluded(Object from, Object city, Object price) {
+    return '🚆 Round-trip train $from to $city is included (+$price). We will meet you at the station.';
+  }
+
+  @override
+  String tourDates(Object start, Object end) {
+    return 'Tour: $start — $end';
+  }
+
+  @override
+  String get startDateAndSeats => 'Start date and free seats';
+
+  @override
+  String totalFor(Object people) {
+    return 'Total for $people';
+  }
+
+  @override
+  String get noSeatsLeft => 'No seats 😔';
+
+  @override
+  String seatsFree(Object left, Object total) {
+    return '$left of $total seats free in the group';
+  }
+
+  @override
+  String seatsShort(Object n) {
+    return '$n seats';
+  }
+
+  @override
+  String get none => 'none';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get notifOn => 'On: deals and new tours will arrive here';
+
+  @override
+  String get notifOff => 'Off or unavailable on this device';
+
+  @override
+  String get copyToken => 'Copy token';
+
+  @override
+  String get tokenCopied => 'Token copied';
 }

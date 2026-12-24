@@ -45,3 +45,26 @@ String localDate(BuildContext context, DateTime d) => DateFormat.yMMMMd(context.
 
 /// «из Алматы» → «Из Алматы».
 String capitalize(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+
+/// Регион на языке приложения (в каталоге регионы хранятся по-русски).
+String regionName(BuildContext context, String region) {
+  const kk = {
+    'Акмолинская область': 'Ақмола облысы', 'Алматинская область': 'Алматы облысы',
+    'Алматы': 'Алматы', 'Астана': 'Астана', 'Жамбылская область': 'Жамбыл облысы',
+    'Жетысуская область': 'Жетісу облысы', 'Карагандинская область': 'Қарағанды облысы',
+    'Кызылординская область': 'Қызылорда облысы', 'Мангистауская область': 'Маңғыстау облысы',
+    'Павлодарская область': 'Павлодар облысы', 'Туркестанская область': 'Түркістан облысы',
+  };
+  const en = {
+    'Акмолинская область': 'Akmola Region', 'Алматинская область': 'Almaty Region',
+    'Алматы': 'Almaty', 'Астана': 'Astana', 'Жамбылская область': 'Jambyl Region',
+    'Жетысуская область': 'Jetisu Region', 'Карагандинская область': 'Karaganda Region',
+    'Кызылординская область': 'Kyzylorda Region', 'Мангистауская область': 'Mangystau Region',
+    'Павлодарская область': 'Pavlodar Region', 'Туркестанская область': 'Turkistan Region',
+  };
+  return switch (context.lang) {
+    'kk' => kk[region] ?? region,
+    'en' => en[region] ?? region,
+    _ => region,
+  };
+}
